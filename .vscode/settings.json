@@ -1,0 +1,36 @@
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  "files.insertFinalNewline": true,
+
+  "files.trimFinalNewlines": true,
+
+  "files.trimTrailingWhitespace": true,
+
+  "editor.tabSize": 2,
+
+  "editor.detectIndentation": false,
+
+  "editor.rulers": [
+    100
+  ],
+
+  "editor.wordWrap": "on",
+
+  "editor.minimap.enabled": false,
+
+  "editor.renderWhitespace": "selection",
+
+  "editor.guides.bracketPairs": true,
+
+  "editor.bracketPairColorization.enabled": true,
+
+  "typescript.updateImportsOnFileMove.enabled": "always",
+
+  "javascript.updateImportsOnFileMove.enabled": "always",
+
+  "explorer.compactFolders": false
+}
