@@ -1,0 +1,12 @@
+📜 Manifesto do BruCe - Decodificador
+"Um software não deve apenas funcionar; deve ser prazeroso de manter, evoluir e utilizar."
+
+.
+
+"Toda mensagem possui uma chave. Toda chave conta uma história."
+
+.
+
+Equipe de desenvolvimento.
+👤 Bruno Gomes — Product Owner e idealizador.
+🤖 ChatGPT — Arquiteto de Software, Desenvolvedor Principal e Revisor Técnico.
