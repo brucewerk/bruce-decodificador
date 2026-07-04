@@ -1,12 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Copy,
-  Trash2,
-  Clipboard,
-  RefreshCw,
-  ArrowLeftRight,
-} from "lucide-react";
+import { Copy, Trash2, Clipboard, ArrowLeftRight, History } from "lucide-react";
 
 import styles from "./Translator.module.css";
 
@@ -18,12 +12,23 @@ import { NumDialect, VogDialect } from "../../engine";
 type DialectType = "vog" | "num";
 type ModeType = "encode" | "decode";
 
+type HistoryItem = {
+  id: string;
+  dialect: DialectType;
+  mode: ModeType;
+  input: string;
+  output: string;
+  timestamp: number;
+};
+
 function Translator() {
   const [dialect, setDialect] = useState<DialectType>("vog");
   const [mode, setMode] = useState<ModeType>("encode");
 
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
+
+  const [history, setHistory] = useState<HistoryItem[]>([]);
 
   const vog = useMemo(() => new VogDialect(), []);
   const num = useMemo(() => new NumDialect(), []);
@@ -34,11 +39,39 @@ function Translator() {
   );
 
   const output = useMemo(() => {
-    if (mode === "encode") {
-      return engine.encode(text);
-    }
-    return engine.decode(text);
+    if (!text) return "";
+
+    return mode === "encode" ? engine.encode(text) : engine.decode(text);
   }, [mode, engine, text]);
+
+  /* LOAD HISTORY */
+  useEffect(() => {
+    const saved = localStorage.getItem("bruce-history");
+    if (saved) {
+      setHistory(JSON.parse(saved));
+    }
+  }, []);
+
+  /* SAVE HISTORY */
+  useEffect(() => {
+    localStorage.setItem("bruce-history", JSON.stringify(history));
+  }, [history]);
+
+  /* ADD HISTORY ENTRY */
+  useEffect(() => {
+    if (!text || !output) return;
+
+    const entry: HistoryItem = {
+      id: crypto.randomUUID(),
+      dialect,
+      mode,
+      input: text,
+      output,
+      timestamp: Date.now(),
+    };
+
+    setHistory((prev) => [entry, ...prev].slice(0, 20));
+  }, [output]);
 
   function handleCopy() {
     navigator.clipboard.writeText(output);
@@ -59,9 +92,20 @@ function Translator() {
     setMode(mode === "encode" ? "decode" : "encode");
   }
 
+  function handleLoadHistory(item: HistoryItem) {
+    setDialect(item.dialect);
+    setMode(item.mode);
+    setText(item.input);
+  }
+
+  function handleClearHistory() {
+    setHistory([]);
+    localStorage.removeItem("bruce-history");
+  }
+
   return (
     <div className={styles.container}>
-      {/* MODE SWITCH */}
+      {/* MODE */}
       <div className={styles.modeSwitch}>
         <button
           className={mode === "encode" ? styles.activeMode : ""}
@@ -97,10 +141,11 @@ function Translator() {
         </button>
       </div>
 
-      {/* EDITOR */}
+      {/* GRID */}
       <div className={styles.grid}>
+        {/* INPUT */}
         <div className={styles.panel}>
-          <h3>{mode === "encode" ? "Texto Original" : "Texto Codificado"}</h3>
+          <h3>Entrada</h3>
 
           <InputArea value={text} onChange={setText} />
 
@@ -119,12 +164,9 @@ function Translator() {
           </div>
         </div>
 
+        {/* OUTPUT */}
         <div className={styles.panel}>
-          <h3>
-            {mode === "encode"
-              ? "Resultado Codificado"
-              : "Resultado Decodificado"}
-          </h3>
+          <h3>Resultado</h3>
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -144,6 +186,34 @@ function Translator() {
               {copied ? " Copiado!" : " Copiar"}
             </button>
           </div>
+        </div>
+      </div>
+
+      {/* HISTORY */}
+      <div className={styles.history}>
+        <div className={styles.historyHeader}>
+          <h3>
+            <History size={14} /> Histórico
+          </h3>
+
+          <button onClick={handleClearHistory}>🧹 Limpar histórico</button>
+        </div>
+
+        <div className={styles.historyList}>
+          {history.map((item) => (
+            <div
+              key={item.id}
+              className={styles.historyItem}
+              onClick={() => handleLoadHistory(item)}
+            >
+              <strong>
+                {item.mode.toUpperCase()} - {item.dialect.toUpperCase()}
+              </strong>
+
+              <span>{item.input}</span>
+              <small>{item.output}</small>
+            </div>
+          ))}
         </div>
       </div>
     </div>
