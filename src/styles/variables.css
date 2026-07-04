@@ -1,0 +1,14 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --border: #1f2937;
+
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+
+  --accent: #22c55e;
+
+  --font-title: "Orbitron", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
