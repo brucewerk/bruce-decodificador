@@ -1,27 +1,36 @@
 export interface Dialect {
   /**
-   * Identificador único do dialeto.
-   * Ex.: "vog", "num", "morse"
+   * Identificador único.
    */
   readonly id: string;
 
   /**
-   * Nome amigável apresentado ao usuário.
+   * Nome apresentado ao usuário.
    */
   readonly name: string;
 
   /**
-   * Pequena descrição do dialeto.
+   * Pequena descrição.
    */
   readonly description: string;
 
   /**
-   * Converte texto natural para o dialeto.
+   * Versão do algoritmo.
+   */
+  readonly version: string;
+
+  /**
+   * Codifica um texto.
    */
   encode(text: string): string;
 
   /**
-   * Converte texto do dialeto para linguagem natural.
+   * Decodifica um texto.
    */
   decode(text: string): string;
+
+  /**
+   * Indica se este dialeto provavelmente consegue decodificar o texto.
+   */
+  canDecode(text: string): boolean;
 }
