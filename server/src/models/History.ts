@@ -1,14 +1,41 @@
-import mongoose from "mongoose";
+import { Schema, model, InferSchemaType } from "mongoose";
 
-const HistorySchema = new mongoose.Schema(
+const HistorySchema = new Schema(
   {
-    dialect: String,
-    mode: String,
-    input: String,
-    output: String,
-    favorite: Boolean,
+    dialect: {
+      type: String,
+      required: true,
+      enum: ["vog", "num"],
+    },
+
+    mode: {
+      type: String,
+      required: true,
+      enum: ["encode", "decode"],
+    },
+
+    input: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    output: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    favorite: {
+      type: Boolean,
+      default: false,
+    },
   },
-  { timestamps: true },
+  {
+    timestamps: true,
+  },
 );
 
-export default mongoose.model("History", HistorySchema);
+export type HistoryDocument = InferSchemaType<typeof HistorySchema>;
+
+export default model("History", HistorySchema);
