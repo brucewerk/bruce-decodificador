@@ -73,3 +73,31 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+
+  padding: 8px 12px;
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-size: 12px;
+
+  transition: 0.2s ease;
+}
+
+.actions button:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
