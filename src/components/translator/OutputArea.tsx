@@ -4,16 +4,23 @@ interface Props {
 
 function OutputArea({ value }: Props) {
   return (
-    <>
-      <h3>Texto Codificado</h3>
-
-      <textarea
-        rows={8}
-        style={{ width: "100%", marginTop: 10 }}
-        value={value}
-        readOnly
-      />
-    </>
+    <textarea
+      value={value}
+      readOnly
+      placeholder="Resultado..."
+      style={{
+        width: "100%",
+        minHeight: "180px",
+        resize: "none",
+        padding: "12px",
+        borderRadius: "8px",
+        border: "1px solid #1f2937",
+        background: "#0b1220",
+        color: "#22c55e",
+        fontFamily: "JetBrains Mono, monospace",
+        outline: "none",
+      }}
+    />
   );
 }
 
