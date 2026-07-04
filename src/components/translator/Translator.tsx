@@ -1,6 +1,12 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Copy, Trash2, Clipboard, RefreshCw } from "lucide-react";
+import {
+  Copy,
+  Trash2,
+  Clipboard,
+  RefreshCw,
+  ArrowLeftRight,
+} from "lucide-react";
 
 import styles from "./Translator.module.css";
 
@@ -10,9 +16,12 @@ import OutputArea from "./OutputArea";
 import { NumDialect, VogDialect } from "../../engine";
 
 type DialectType = "vog" | "num";
+type ModeType = "encode" | "decode";
 
 function Translator() {
   const [dialect, setDialect] = useState<DialectType>("vog");
+  const [mode, setMode] = useState<ModeType>("encode");
+
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -24,7 +33,12 @@ function Translator() {
     [dialect, vog, num],
   );
 
-  const output = useMemo(() => engine.encode(text), [engine, text]);
+  const output = useMemo(() => {
+    if (mode === "encode") {
+      return engine.encode(text);
+    }
+    return engine.decode(text);
+  }, [mode, engine, text]);
 
   function handleCopy() {
     navigator.clipboard.writeText(output);
@@ -40,13 +54,31 @@ function Translator() {
     navigator.clipboard.readText().then(setText);
   }
 
-  function handleInvert() {
-    setText(engine.decode(text));
+  function handleSwap() {
+    setText(output);
+    setMode(mode === "encode" ? "decode" : "encode");
   }
 
   return (
     <div className={styles.container}>
-      {/* Dialects */}
+      {/* MODE SWITCH */}
+      <div className={styles.modeSwitch}>
+        <button
+          className={mode === "encode" ? styles.activeMode : ""}
+          onClick={() => setMode("encode")}
+        >
+          🔐 Encode
+        </button>
+
+        <button
+          className={mode === "decode" ? styles.activeMode : ""}
+          onClick={() => setMode("decode")}
+        >
+          🔓 Decode
+        </button>
+      </div>
+
+      {/* DIALECTS */}
       <div className={styles.dialects}>
         <button
           className={`${styles.card} ${dialect === "vog" ? styles.active : ""}`}
@@ -65,11 +97,10 @@ function Translator() {
         </button>
       </div>
 
-      {/* Editor */}
+      {/* EDITOR */}
       <div className={styles.grid}>
-        {/* INPUT */}
         <div className={styles.panel}>
-          <h3>Texto Original</h3>
+          <h3>{mode === "encode" ? "Texto Original" : "Texto Codificado"}</h3>
 
           <InputArea value={text} onChange={setText} />
 
@@ -82,15 +113,18 @@ function Translator() {
               <Trash2 size={14} /> Limpar
             </button>
 
-            <button onClick={handleInvert}>
-              <RefreshCw size={14} /> Inverter
+            <button onClick={handleSwap}>
+              <ArrowLeftRight size={14} /> Inverter
             </button>
           </div>
         </div>
 
-        {/* OUTPUT */}
         <div className={styles.panel}>
-          <h3>Resultado</h3>
+          <h3>
+            {mode === "encode"
+              ? "Resultado Codificado"
+              : "Resultado Decodificado"}
+          </h3>
 
           <AnimatePresence mode="wait">
             <motion.div

@@ -149,3 +149,34 @@
 .panel:hover {
   border-color: rgba(34, 197, 94, 0.3);
 }
+
+/* MODE SWITCH */
+.modeSwitch {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  margin-bottom: 10px;
+}
+
+.modeSwitch button {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+
+  padding: 8px 14px;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.modeSwitch button:hover {
+  border-color: var(--accent);
+}
+
+.activeMode {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px var(--accent);
+}
