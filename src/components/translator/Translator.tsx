@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Copy, Trash2, Clipboard, ArrowLeftRight, History } from "lucide-react";
+import {
+  Copy,
+  Trash2,
+  Clipboard,
+  ArrowLeftRight,
+  History,
+  Star,
+  StarOff,
+} from "lucide-react";
 
 import styles from "./Translator.module.css";
 
@@ -19,6 +27,7 @@ type HistoryItem = {
   input: string;
   output: string;
   timestamp: number;
+  favorite?: boolean;
 };
 
 function Translator() {
@@ -40,24 +49,21 @@ function Translator() {
 
   const output = useMemo(() => {
     if (!text) return "";
-
     return mode === "encode" ? engine.encode(text) : engine.decode(text);
   }, [mode, engine, text]);
 
-  /* LOAD HISTORY */
+  /* LOAD */
   useEffect(() => {
     const saved = localStorage.getItem("bruce-history");
-    if (saved) {
-      setHistory(JSON.parse(saved));
-    }
+    if (saved) setHistory(JSON.parse(saved));
   }, []);
 
-  /* SAVE HISTORY */
+  /* SAVE */
   useEffect(() => {
     localStorage.setItem("bruce-history", JSON.stringify(history));
   }, [history]);
 
-  /* ADD HISTORY ENTRY */
+  /* ADD HISTORY */
   useEffect(() => {
     if (!text || !output) return;
 
@@ -68,9 +74,10 @@ function Translator() {
       input: text,
       output,
       timestamp: Date.now(),
+      favorite: false,
     };
 
-    setHistory((prev) => [entry, ...prev].slice(0, 20));
+    setHistory((prev) => [entry, ...prev].slice(0, 30));
   }, [output]);
 
   function handleCopy() {
@@ -92,16 +99,27 @@ function Translator() {
     setMode(mode === "encode" ? "decode" : "encode");
   }
 
-  function handleLoadHistory(item: HistoryItem) {
+  function toggleFavorite(id: string) {
+    setHistory((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, favorite: !item.favorite } : item,
+      ),
+    );
+  }
+
+  function handleLoad(item: HistoryItem) {
     setDialect(item.dialect);
     setMode(item.mode);
     setText(item.input);
   }
 
-  function handleClearHistory() {
+  function clearHistory() {
     setHistory([]);
     localStorage.removeItem("bruce-history");
   }
+
+  const favorites = history.filter((h) => h.favorite);
+  const normal = history.filter((h) => !h.favorite);
 
   return (
     <div className={styles.container}>
@@ -143,28 +161,18 @@ function Translator() {
 
       {/* GRID */}
       <div className={styles.grid}>
-        {/* INPUT */}
         <div className={styles.panel}>
           <h3>Entrada</h3>
 
           <InputArea value={text} onChange={setText} />
 
           <div className={styles.actions}>
-            <button onClick={handlePaste}>
-              <Clipboard size={14} /> Colar
-            </button>
-
-            <button onClick={handleClear}>
-              <Trash2 size={14} /> Limpar
-            </button>
-
-            <button onClick={handleSwap}>
-              <ArrowLeftRight size={14} /> Inverter
-            </button>
+            <button onClick={handlePaste}>📥 Colar</button>
+            <button onClick={handleClear}>🧹 Limpar</button>
+            <button onClick={handleSwap}>🔁 Inverter</button>
           </div>
         </div>
 
-        {/* OUTPUT */}
         <div className={styles.panel}>
           <h3>Resultado</h3>
 
@@ -189,22 +197,56 @@ function Translator() {
         </div>
       </div>
 
+      {/* FAVORITES */}
+      {favorites.length > 0 && (
+        <div className={styles.history}>
+          <div className={styles.historyHeader}>
+            <h3>⭐ Favoritos</h3>
+            <button onClick={clearHistory}>🧹 Limpar tudo</button>
+          </div>
+
+          <div className={styles.historyList}>
+            {favorites.map((item) => (
+              <div
+                key={item.id}
+                className={styles.historyItem}
+                onClick={() => handleLoad(item)}
+              >
+                <strong>
+                  ⭐ {item.mode.toUpperCase()} - {item.dialect.toUpperCase()}
+                </strong>
+
+                <span>{item.input}</span>
+                <small>{item.output}</small>
+
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleFavorite(item.id);
+                  }}
+                >
+                  <StarOff size={14} />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* HISTORY */}
       <div className={styles.history}>
         <div className={styles.historyHeader}>
           <h3>
             <History size={14} /> Histórico
           </h3>
-
-          <button onClick={handleClearHistory}>🧹 Limpar histórico</button>
         </div>
 
         <div className={styles.historyList}>
-          {history.map((item) => (
+          {normal.map((item) => (
             <div
               key={item.id}
               className={styles.historyItem}
-              onClick={() => handleLoadHistory(item)}
+              onClick={() => handleLoad(item)}
             >
               <strong>
                 {item.mode.toUpperCase()} - {item.dialect.toUpperCase()}
@@ -212,6 +254,15 @@ function Translator() {
 
               <span>{item.input}</span>
               <small>{item.output}</small>
+
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleFavorite(item.id);
+                }}
+              >
+                <Star size={14} />
+              </button>
             </div>
           ))}
         </div>

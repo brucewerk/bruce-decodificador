@@ -258,3 +258,16 @@
   font-size: 11px;
   color: var(--text-muted);
 }
+
+/* Favorite button inside item */
+.historyItem button {
+  margin-top: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.historyItem button:hover {
+  color: var(--accent);
+}
