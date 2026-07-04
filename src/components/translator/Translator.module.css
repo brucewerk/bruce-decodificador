@@ -101,3 +101,51 @@
   border-color: var(--accent);
   transform: translateY(-1px);
 }
+
+/* Botões mais modernos */
+.actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  background: linear-gradient(180deg, #111827, #0b1220);
+  border: 1px solid var(--border);
+  color: var(--text);
+
+  padding: 8px 12px;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 12px;
+
+  transition: all 0.15s ease;
+}
+
+.actions button:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.2);
+}
+
+.actions button:active {
+  transform: translateY(0px);
+}
+
+/* Cards mais vivos */
+.card {
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* Panel leve glow quando ativo */
+.panel {
+  transition: all 0.2s ease;
+}
+
+.panel:hover {
+  border-color: rgba(34, 197, 94, 0.3);
+}
