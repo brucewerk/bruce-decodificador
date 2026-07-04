@@ -2,6 +2,12 @@ import { Schema, model, InferSchemaType } from "mongoose";
 
 const HistorySchema = new Schema(
   {
+    title: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+
     dialect: {
       type: String,
       required: true,
@@ -24,6 +30,11 @@ const HistorySchema = new Schema(
       type: String,
       required: true,
       trim: true,
+    },
+
+    tags: {
+      type: [String],
+      default: [],
     },
 
     favorite: {

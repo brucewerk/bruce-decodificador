@@ -1,5 +1,18 @@
 📜 Manifesto do BruCe - Decodificador
 "Um software não deve apenas funcionar; deve ser prazeroso de manter, evoluir e utilizar."
+Não estamos desenvolvendo um simples tradutor.
+
+Não estamos desenvolvendo apenas um site React.
+
+Nem somente uma API.
+
+Estamos desenvolvendo uma plataforma aberta de transformação textual, onde dialetos criptográficos são apenas o primeiro capítulo.
+
+Daqui a alguns anos, espero que possamos olhar para trás e dizer:
+
+"Tudo começou com duas ideias simples: VOG e NUM."
+
+E isso é algo muito bonito.
 
 .
 
@@ -10,3 +23,28 @@
 Equipe de desenvolvimento.
 👤 Bruno Gomes — Product Owner e idealizador.
 🤖 ChatGPT — Arquiteto de Software, Desenvolvedor Principal e Revisor Técnico.
+
+
+                           BruCe - Decodificador
+                                     │
+        ┌────────────────────────────┼────────────────────────────┐
+        │                            │                            │
+        ▼                            ▼                            ▼
+Frontend React                 Engine Core                  Backend API
+(Vite + TS)                 (Framework de Dialetos)      (Express + MongoDB)
+        │                            │                            │
+        ▼                            ▼                            ▼
+ UI Components            Registry / Plugins            History / Favorites
+ Themes                   Interfaces                   Users
+ Animations               Pipeline                     Dialects
+ Pages                    Analyzer                     Settings
+
+
+
+
+BruCe – Decodificador
+
+A modular platform for text transformation, cryptographic dialects
+and extensible encoding engines.
+
+Created by BruCe.
