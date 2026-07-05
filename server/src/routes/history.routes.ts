@@ -1,0 +1,16 @@
+import { Router } from "express";
+import HistoryController from "../controllers/HistoryController";
+
+const router = Router();
+
+router.get("/", HistoryController.index);
+
+router.post("/", HistoryController.create);
+
+router.patch("/:id/favorite", HistoryController.toggleFavorite);
+
+router.delete("/:id", HistoryController.delete);
+
+router.delete("/", HistoryController.clear);
+
+export default router;
