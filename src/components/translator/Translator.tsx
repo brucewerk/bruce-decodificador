@@ -1,14 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Copy,
-  Trash2,
-  Clipboard,
-  ArrowLeftRight,
-  History,
-  Star,
-  StarOff,
-} from "lucide-react";
+import { Copy, History, Star, StarOff } from "lucide-react";
 
 import styles from "./Translator.module.css";
 
@@ -16,19 +8,10 @@ import InputArea from "./InputArea";
 import OutputArea from "./OutputArea";
 
 import { NumDialect, VogDialect } from "../../engine";
+import { useHistory } from "../../hooks/useHistory";
 
 type DialectType = "vog" | "num";
 type ModeType = "encode" | "decode";
-
-type HistoryItem = {
-  id: string;
-  dialect: DialectType;
-  mode: ModeType;
-  input: string;
-  output: string;
-  timestamp: number;
-  favorite?: boolean;
-};
 
 function Translator() {
   const [dialect, setDialect] = useState<DialectType>("vog");
@@ -37,7 +20,7 @@ function Translator() {
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const [history, setHistory] = useState<HistoryItem[]>([]);
+  const { history, create, toggleFavorite, clear } = useHistory();
 
   const vog = useMemo(() => new VogDialect(), []);
   const num = useMemo(() => new NumDialect(), []);
@@ -49,41 +32,29 @@ function Translator() {
 
   const output = useMemo(() => {
     if (!text) return "";
+
     return mode === "encode" ? engine.encode(text) : engine.decode(text);
   }, [mode, engine, text]);
 
-  /* LOAD */
-  useEffect(() => {
-    const saved = localStorage.getItem("bruce-history");
-    if (saved) setHistory(JSON.parse(saved));
-  }, []);
-
-  /* SAVE */
-  useEffect(() => {
-    localStorage.setItem("bruce-history", JSON.stringify(history));
-  }, [history]);
-
-  /* ADD HISTORY */
   useEffect(() => {
     if (!text || !output) return;
 
-    const entry: HistoryItem = {
-      id: crypto.randomUUID(),
+    create({
       dialect,
       mode,
       input: text,
       output,
-      timestamp: Date.now(),
-      favorite: false,
-    };
-
-    setHistory((prev) => [entry, ...prev].slice(0, 30));
+    });
   }, [output]);
 
   function handleCopy() {
     navigator.clipboard.writeText(output);
+
     setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+
+    setTimeout(() => {
+      setCopied(false);
+    }, 1500);
   }
 
   function handleClear() {
@@ -99,23 +70,14 @@ function Translator() {
     setMode(mode === "encode" ? "decode" : "encode");
   }
 
-  function toggleFavorite(id: string) {
-    setHistory((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, favorite: !item.favorite } : item,
-      ),
-    );
-  }
-
-  function handleLoad(item: HistoryItem) {
+  function handleLoad(item: any) {
     setDialect(item.dialect);
     setMode(item.mode);
     setText(item.input);
   }
 
   function clearHistory() {
-    setHistory([]);
-    localStorage.removeItem("bruce-history");
+    clear();
   }
 
   const favorites = history.filter((h) => h.favorite);
@@ -123,7 +85,6 @@ function Translator() {
 
   return (
     <div className={styles.container}>
-      {/* MODE */}
       <div className={styles.modeSwitch}>
         <button
           className={mode === "encode" ? styles.activeMode : ""}
@@ -140,7 +101,6 @@ function Translator() {
         </button>
       </div>
 
-      {/* DIALECTS */}
       <div className={styles.dialects}>
         <button
           className={`${styles.card} ${dialect === "vog" ? styles.active : ""}`}
@@ -159,7 +119,6 @@ function Translator() {
         </button>
       </div>
 
-      {/* GRID */}
       <div className={styles.grid}>
         <div className={styles.panel}>
           <h3>Entrada</h3>
@@ -168,7 +127,9 @@ function Translator() {
 
           <div className={styles.actions}>
             <button onClick={handlePaste}>📥 Colar</button>
+
             <button onClick={handleClear}>🧹 Limpar</button>
+
             <button onClick={handleSwap}>🔁 Inverter</button>
           </div>
         </div>
@@ -196,19 +157,18 @@ function Translator() {
           </div>
         </div>
       </div>
-
-      {/* FAVORITES */}
       {favorites.length > 0 && (
         <div className={styles.history}>
           <div className={styles.historyHeader}>
             <h3>⭐ Favoritos</h3>
+
             <button onClick={clearHistory}>🧹 Limpar tudo</button>
           </div>
 
           <div className={styles.historyList}>
             {favorites.map((item) => (
               <div
-                key={item.id}
+                key={item._id}
                 className={styles.historyItem}
                 onClick={() => handleLoad(item)}
               >
@@ -217,12 +177,13 @@ function Translator() {
                 </strong>
 
                 <span>{item.input}</span>
+
                 <small>{item.output}</small>
 
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    toggleFavorite(item.id);
+                    toggleFavorite(item._id);
                   }}
                 >
                   <StarOff size={14} />
@@ -233,7 +194,6 @@ function Translator() {
         </div>
       )}
 
-      {/* HISTORY */}
       <div className={styles.history}>
         <div className={styles.historyHeader}>
           <h3>
@@ -244,7 +204,7 @@ function Translator() {
         <div className={styles.historyList}>
           {normal.map((item) => (
             <div
-              key={item.id}
+              key={item._id}
               className={styles.historyItem}
               onClick={() => handleLoad(item)}
             >
@@ -253,12 +213,13 @@ function Translator() {
               </strong>
 
               <span>{item.input}</span>
+
               <small>{item.output}</small>
 
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  toggleFavorite(item.id);
+                  toggleFavorite(item._id);
                 }}
               >
                 <Star size={14} />
