@@ -7,6 +7,8 @@ router.get("/", HistoryController.index);
 
 router.post("/", HistoryController.create);
 
+router.patch("/:id", HistoryController.update);
+
 router.patch("/:id/favorite", HistoryController.toggleFavorite);
 
 router.delete("/:id", HistoryController.delete);

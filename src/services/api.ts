@@ -1,10 +1,6 @@
-const API_URL =
-  import.meta.env.VITE_API_URL ?? "http://localhost:3333/api/v1";
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3333/api/v1";
 
-async function request<T>(
-  endpoint: string,
-  options?: RequestInit,
-): Promise<T> {
+async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`${API_URL}${endpoint}`, {
     headers: {
       "Content-Type": "application/json",
@@ -25,21 +21,27 @@ async function request<T>(
 }
 
 export const api = {
-  get: <T>(endpoint: string) => request<T>(endpoint),
+  get<T>(endpoint: string) {
+    return request<T>(endpoint);
+  },
 
-  post: <T>(endpoint: string, body: unknown) =>
-    request<T>(endpoint, {
+  post<T>(endpoint: string, body: unknown) {
+    return request<T>(endpoint, {
       method: "POST",
       body: JSON.stringify(body),
-    }),
+    });
+  },
 
-  patch: <T>(endpoint: string) =>
-    request<T>(endpoint, {
+  patch<T>(endpoint: string, body?: unknown) {
+    return request<T>(endpoint, {
       method: "PATCH",
-    }),
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  },
 
-  delete: <T>(endpoint: string) =>
-    request<T>(endpoint, {
+  delete<T>(endpoint: string) {
+    return request<T>(endpoint, {
       method: "DELETE",
-    }),
+    });
+  },
 };

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { NumDialect, VogDialect } from "../engine";
+import { notify } from "../services/notify";
 
 export type DialectType = "vog" | "num";
 export type ModeType = "encode" | "decode";
@@ -27,16 +28,28 @@ export function useTranslator() {
   async function copy() {
     if (!output) return;
 
-    await navigator.clipboard.writeText(output);
+    try {
+      await navigator.clipboard.writeText(output);
 
-    setCopied(true);
+      setCopied(true);
 
-    setTimeout(() => setCopied(false), 1500);
+      notify.success("Texto copiado.");
+
+      setTimeout(() => {
+        setCopied(false);
+      }, 1500);
+    } catch {
+      notify.error("Não foi possível copiar o texto.");
+    }
   }
 
   async function paste() {
-    const value = await navigator.clipboard.readText();
-    setText(value);
+    try {
+      const value = await navigator.clipboard.readText();
+      setText(value);
+    } catch {
+      notify.error("Não foi possível acessar a área de transferência.");
+    }
   }
 
   function clear() {

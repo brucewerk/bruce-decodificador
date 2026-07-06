@@ -3,15 +3,16 @@ import History from "../models/History";
 export interface CreateHistoryDTO {
   dialect: "vog" | "num";
   mode: "encode" | "decode";
-
   input: string;
   output: string;
-
   title?: string;
-
   tags?: string[];
-
   favorite?: boolean;
+}
+
+export interface UpdateHistoryDTO {
+  title?: string;
+  tags?: string[];
 }
 
 class HistoryService {
@@ -37,6 +38,26 @@ class HistoryService {
 
       favorite: data.favorite ?? false,
     });
+  }
+
+  async update(id: string, data: UpdateHistoryDTO) {
+    const item = await History.findById(id);
+
+    if (!item) {
+      throw new Error("Registro não encontrado.");
+    }
+
+    if (data.title !== undefined) {
+      item.title = data.title;
+    }
+
+    if (data.tags !== undefined) {
+      item.tags = data.tags;
+    }
+
+    await item.save();
+
+    return item;
   }
 
   async toggleFavorite(id: string) {

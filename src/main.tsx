@@ -1,17 +1,22 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+
+import { Toaster } from "react-hot-toast";
+
 import App from "./App";
 
-import "@fontsource/inter";
-import "@fontsource/orbitron";
-import "@fontsource/jetbrains-mono";
-
-import "./styles/reset.css";
-import "./styles/variables.css";
-import "./styles/globals.css";
+import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />
+
+    <Toaster
+      position="bottom-right"
+      reverseOrder={false}
+      toastOptions={{
+        duration: 2500,
+      }}
+    />
   </React.StrictMode>,
 );

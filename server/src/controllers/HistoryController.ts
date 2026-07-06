@@ -20,9 +20,20 @@ class HistoryController {
     }
   }
 
+  async update(req: Request, res: Response, next: NextFunction) {
+    try {
+      const item = await HistoryService.update(req.params.id, req.body);
+
+      return res.json(item);
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async toggleFavorite(req: Request, res: Response, next: NextFunction) {
     try {
       const item = await HistoryService.toggleFavorite(req.params.id);
+
       return res.json(item);
     } catch (error) {
       next(error);

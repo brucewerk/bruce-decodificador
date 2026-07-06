@@ -36,24 +36,34 @@ export type CreateHistoryDTO = {
   favorite?: boolean;
 };
 
+export type UpdateHistoryDTO = {
+  title?: string;
+
+  tags?: string[];
+};
+
 export const historyApi = {
-  findAll() {
+  async findAll() {
     return api.get<HistoryItem[]>("/history");
   },
 
-  create(data: CreateHistoryDTO) {
+  async create(data: CreateHistoryDTO) {
     return api.post<HistoryItem>("/history", data);
   },
 
-  toggleFavorite(id: string) {
+  async update(id: string, data: UpdateHistoryDTO) {
+    return api.patch<HistoryItem>(`/history/${id}`, data);
+  },
+
+  async toggleFavorite(id: string) {
     return api.patch<HistoryItem>(`/history/${id}/favorite`);
   },
 
-  delete(id: string) {
+  async delete(id: string) {
     return api.delete<void>(`/history/${id}`);
   },
 
-  clear() {
+  async clear() {
     return api.delete<void>("/history");
   },
 };

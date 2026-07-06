@@ -1,14 +1,20 @@
 import { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Copy, Save, History, Star, StarOff } from "lucide-react";
+import { Copy, Save } from "lucide-react";
 
 import styles from "./Translator.module.css";
 
 import InputArea from "./InputArea";
 import OutputArea from "./OutputArea";
+import HistoryToolbar from "./HistoryToolbar";
+import HistoryList from "./HistoryList";
 
 import { useTranslator } from "../../hooks/useTranslator";
 import { useHistory } from "../../hooks/useHistory";
+import { useHistorySearch } from "../../hooks/useHistorySearch";
+
+import { notify } from "../../services/notify";
+
 import type { TranslationHistory } from "../../types/history";
 
 function Translator() {
@@ -32,10 +38,20 @@ function Translator() {
     swap,
   } = useTranslator();
 
-  const { history, create, toggleFavorite, clear: clearHistory } = useHistory();
+  const {
+    history,
+    create,
+    toggleFavorite,
+    remove,
+    clear: clearHistory,
+  } = useHistory();
+
+  const { query, setQuery, onlyFavorites, toggleFavorites, filtered } =
+    useHistorySearch(history);
 
   async function handleSave() {
     if (!text.trim()) return;
+
     if (!output.trim()) return;
 
     const duplicated = history.find(
@@ -46,14 +62,23 @@ function Translator() {
         item.dialect === dialect,
     );
 
-    if (duplicated) return;
+    if (duplicated) {
+      notify.error("Esta tradução já está salva.");
+      return;
+    }
 
-    await create({
-      dialect,
-      mode,
-      input: text,
-      output,
-    });
+    try {
+      await create({
+        dialect,
+        mode,
+        input: text,
+        output,
+      });
+
+      notify.success("Tradução salva.");
+    } catch {
+      notify.error("Não foi possível salvar a tradução.");
+    }
   }
 
   function handleLoad(item: TranslationHistory) {
@@ -62,9 +87,12 @@ function Translator() {
     setText(item.input);
   }
 
-  const favorites = useMemo(() => history.filter((h) => h.favorite), [history]);
+  const favorites = useMemo(
+    () => filtered.filter((h) => h.favorite),
+    [filtered],
+  );
 
-  const normal = useMemo(() => history.filter((h) => !h.favorite), [history]);
+  const normal = useMemo(() => filtered.filter((h) => !h.favorite), [filtered]);
 
   return (
     <div className={styles.container}>
@@ -110,7 +138,9 @@ function Translator() {
 
           <div className={styles.actions}>
             <button onClick={paste}>📥 Colar</button>
+
             <button onClick={clear}>🧹 Limpar</button>
+
             <button onClick={swap}>🔁 Inverter</button>
           </div>
         </div>
@@ -142,77 +172,23 @@ function Translator() {
           </div>
         </div>
       </div>
-      {favorites.length > 0 && (
-        <div className={styles.history}>
-          <div className={styles.historyHeader}>
-            <h3>⭐ Favoritos</h3>
 
-            <button onClick={clearHistory}>🧹 Limpar tudo</button>
-          </div>
+      <HistoryToolbar
+        query={query}
+        onQueryChange={setQuery}
+        onlyFavorites={onlyFavorites}
+        onToggleFavorites={toggleFavorites}
+        onClear={clearHistory}
+      />
 
-          <div className={styles.historyList}>
-            {favorites.map((item) => (
-              <div
-                key={item.id}
-                className={styles.historyItem}
-                onClick={() => handleLoad(item)}
-              >
-                <strong>
-                  ⭐ {item.mode.toUpperCase()} - {item.dialect.toUpperCase()}
-                </strong>
-
-                <span>{item.input}</span>
-
-                <small>{item.output}</small>
-
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleFavorite(item.id);
-                  }}
-                >
-                  <StarOff size={14} />
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div className={styles.history}>
-        <div className={styles.historyHeader}>
-          <h3>
-            <History size={14} /> Histórico
-          </h3>
-        </div>
-
-        <div className={styles.historyList}>
-          {normal.map((item) => (
-            <div
-              key={item.id}
-              className={styles.historyItem}
-              onClick={() => handleLoad(item)}
-            >
-              <strong>
-                {item.mode.toUpperCase()} - {item.dialect.toUpperCase()}
-              </strong>
-
-              <span>{item.input}</span>
-
-              <small>{item.output}</small>
-
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toggleFavorite(item.id);
-                }}
-              >
-                <Star size={14} />
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
+      <HistoryList
+        favorites={favorites}
+        history={normal}
+        onLoad={handleLoad}
+        onFavorite={toggleFavorite}
+        onDelete={remove}
+        onClear={clearHistory}
+      />
     </div>
   );
 }

@@ -1,17 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { historyApi } from "../services/historyApi";
-import {
-  toTranslationHistory,
-  toTranslationHistoryList,
-} from "../services/historyMapper";
 
-import type { CreateHistoryDTO } from "../services/historyApi";
-
-import type { TranslationHistory } from "../types/history";
+import type {
+  HistoryItem,
+  CreateHistoryDTO,
+  UpdateHistoryDTO,
+} from "../services/historyApi";
 
 export function useHistory() {
-  const [history, setHistory] = useState<TranslationHistory[]>([]);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
   const [loading, setLoading] = useState(false);
 
   const load = useCallback(async () => {
@@ -19,10 +17,7 @@ export function useHistory() {
 
     try {
       const data = await historyApi.findAll();
-
-      setHistory(toTranslationHistoryList(data));
-    } catch (error) {
-      console.error(error);
+      setHistory(data);
     } finally {
       setLoading(false);
     }
@@ -35,30 +30,37 @@ export function useHistory() {
   const create = useCallback(async (data: CreateHistoryDTO) => {
     const created = await historyApi.create(data);
 
-    const mapped = toTranslationHistory(created);
+    setHistory((prev) => [created, ...prev]);
 
-    setHistory((prev) => [mapped, ...prev]);
+    return created;
+  }, []);
 
-    return mapped;
+  const update = useCallback(async (id: string, data: UpdateHistoryDTO) => {
+    const updated = await historyApi.update(id, data);
+
+    setHistory((prev) =>
+      prev.map((item) => (item._id === id ? updated : item)),
+    );
+
+    return updated;
   }, []);
 
   const toggleFavorite = useCallback(async (id: string) => {
     const updated = await historyApi.toggleFavorite(id);
 
-    const mapped = toTranslationHistory(updated);
-
-    setHistory((prev) => prev.map((item) => (item.id === id ? mapped : item)));
+    setHistory((prev) =>
+      prev.map((item) => (item._id === id ? updated : item)),
+    );
   }, []);
 
   const remove = useCallback(async (id: string) => {
     await historyApi.delete(id);
 
-    setHistory((prev) => prev.filter((item) => item.id !== id));
+    setHistory((prev) => prev.filter((item) => item._id !== id));
   }, []);
 
   const clear = useCallback(async () => {
     await historyApi.clear();
-
     setHistory([]);
   }, []);
 
@@ -69,6 +71,7 @@ export function useHistory() {
     reload: load,
 
     create,
+    update,
 
     toggleFavorite,
 
