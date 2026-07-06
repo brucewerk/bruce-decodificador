@@ -1,9 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
+
 import { historyApi } from "../services/historyApi";
-import type { HistoryItem, CreateHistoryDTO } from "../services/historyApi";
+import {
+  toTranslationHistory,
+  toTranslationHistoryList,
+} from "../services/historyMapper";
+
+import type { CreateHistoryDTO } from "../services/historyApi";
+
+import type { TranslationHistory } from "../types/history";
 
 export function useHistory() {
-  const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [history, setHistory] = useState<TranslationHistory[]>([]);
   const [loading, setLoading] = useState(false);
 
   const load = useCallback(async () => {
@@ -11,9 +19,10 @@ export function useHistory() {
 
     try {
       const data = await historyApi.findAll();
-      setHistory(data);
+
+      setHistory(toTranslationHistoryList(data));
     } catch (error) {
-      console.error("Erro ao carregar histórico:", error);
+      console.error(error);
     } finally {
       setLoading(false);
     }
@@ -26,37 +35,45 @@ export function useHistory() {
   const create = useCallback(async (data: CreateHistoryDTO) => {
     const created = await historyApi.create(data);
 
-    setHistory((prev) => [created, ...prev]);
+    const mapped = toTranslationHistory(created);
 
-    return created;
+    setHistory((prev) => [mapped, ...prev]);
+
+    return mapped;
   }, []);
 
   const toggleFavorite = useCallback(async (id: string) => {
     const updated = await historyApi.toggleFavorite(id);
 
-    setHistory((prev) =>
-      prev.map((item) => (item._id === id ? updated : item)),
-    );
+    const mapped = toTranslationHistory(updated);
+
+    setHistory((prev) => prev.map((item) => (item.id === id ? mapped : item)));
   }, []);
 
   const remove = useCallback(async (id: string) => {
     await historyApi.delete(id);
 
-    setHistory((prev) => prev.filter((item) => item._id !== id));
+    setHistory((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
   const clear = useCallback(async () => {
     await historyApi.clear();
+
     setHistory([]);
   }, []);
 
   return {
     history,
     loading,
+
     reload: load,
+
     create,
+
     toggleFavorite,
+
     remove,
+
     clear,
   };
 }

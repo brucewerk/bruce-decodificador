@@ -9,6 +9,7 @@ import OutputArea from "./OutputArea";
 
 import { useTranslator } from "../../hooks/useTranslator";
 import { useHistory } from "../../hooks/useHistory";
+import type { TranslationHistory } from "../../types/history";
 
 function Translator() {
   const {
@@ -55,7 +56,7 @@ function Translator() {
     });
   }
 
-  function handleLoad(item: any) {
+  function handleLoad(item: TranslationHistory) {
     setDialect(item.dialect);
     setMode(item.mode);
     setText(item.input);
@@ -109,9 +110,7 @@ function Translator() {
 
           <div className={styles.actions}>
             <button onClick={paste}>📥 Colar</button>
-
             <button onClick={clear}>🧹 Limpar</button>
-
             <button onClick={swap}>🔁 Inverter</button>
           </div>
         </div>
@@ -154,7 +153,7 @@ function Translator() {
           <div className={styles.historyList}>
             {favorites.map((item) => (
               <div
-                key={item._id}
+                key={item.id}
                 className={styles.historyItem}
                 onClick={() => handleLoad(item)}
               >
@@ -169,7 +168,7 @@ function Translator() {
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    toggleFavorite(item._id);
+                    toggleFavorite(item.id);
                   }}
                 >
                   <StarOff size={14} />
@@ -190,7 +189,7 @@ function Translator() {
         <div className={styles.historyList}>
           {normal.map((item) => (
             <div
-              key={item._id}
+              key={item.id}
               className={styles.historyItem}
               onClick={() => handleLoad(item)}
             >
@@ -205,7 +204,7 @@ function Translator() {
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  toggleFavorite(item._id);
+                  toggleFavorite(item.id);
                 }}
               >
                 <Star size={14} />
