@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  historyApi,
-  HistoryItem,
-  CreateHistoryDTO,
-} from "../services/historyApi";
+import { historyApi } from "../services/historyApi";
+import type { HistoryItem, CreateHistoryDTO } from "../services/historyApi";
 
 export function useHistory() {
   const [history, setHistory] = useState<HistoryItem[]>([]);
@@ -15,6 +12,8 @@ export function useHistory() {
     try {
       const data = await historyApi.findAll();
       setHistory(data);
+    } catch (error) {
+      console.error("Erro ao carregar histórico:", error);
     } finally {
       setLoading(false);
     }
