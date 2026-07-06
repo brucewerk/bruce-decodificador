@@ -5,14 +5,20 @@ import type { TranslationHistory } from "../types/history";
 export function useHistorySearch(history: TranslationHistory[]) {
   const [query, setQuery] = useState("");
 
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
+
   const filtered = useMemo(() => {
     const value = query.trim().toLowerCase();
 
-    if (!value) {
-      return history;
-    }
-
     return history.filter((item) => {
+      if (onlyFavorites && !item.favorite) {
+        return false;
+      }
+
+      if (!value) {
+        return true;
+      }
+
       return (
         item.input.toLowerCase().includes(value) ||
         item.output.toLowerCase().includes(value) ||
@@ -20,11 +26,20 @@ export function useHistorySearch(history: TranslationHistory[]) {
         item.tags.some((tag) => tag.toLowerCase().includes(value))
       );
     });
-  }, [history, query]);
+  }, [history, query, onlyFavorites]);
+
+  function toggleFavorites() {
+    setOnlyFavorites((v) => !v);
+  }
 
   return {
     query,
     setQuery,
+
+    onlyFavorites,
+
+    toggleFavorites,
+
     filtered,
   };
 }
