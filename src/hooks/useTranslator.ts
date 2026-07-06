@@ -19,30 +19,24 @@ export function useTranslator() {
   );
 
   const output = useMemo(() => {
-    if (!text) {
-      return "";
-    }
+    if (!text) return "";
 
     return mode === "encode" ? engine.encode(text) : engine.decode(text);
   }, [engine, mode, text]);
 
   async function copy() {
-    if (!output) {
-      return;
-    }
+    if (!output) return;
 
     await navigator.clipboard.writeText(output);
 
     setCopied(true);
 
-    setTimeout(() => {
-      setCopied(false);
-    }, 1500);
+    setTimeout(() => setCopied(false), 1500);
   }
 
   async function paste() {
-    const clipboard = await navigator.clipboard.readText();
-    setText(clipboard);
+    const value = await navigator.clipboard.readText();
+    setText(value);
   }
 
   function clear() {
@@ -50,12 +44,10 @@ export function useTranslator() {
   }
 
   function swap() {
-    if (!output) {
-      return;
-    }
+    if (!output) return;
 
     setText(output);
-    setMode((current) => (current === "encode" ? "decode" : "encode"));
+    setMode((m) => (m === "encode" ? "decode" : "encode"));
   }
 
   return {

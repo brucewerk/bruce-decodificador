@@ -1,73 +1,58 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Copy, History, Star, StarOff } from "lucide-react";
+import { Copy, Save, History, Star, StarOff } from "lucide-react";
 
 import styles from "./Translator.module.css";
 
 import InputArea from "./InputArea";
 import OutputArea from "./OutputArea";
 
-import { NumDialect, VogDialect } from "../../engine";
+import { useTranslator } from "../../hooks/useTranslator";
 import { useHistory } from "../../hooks/useHistory";
 
-type DialectType = "vog" | "num";
-type ModeType = "encode" | "decode";
-
 function Translator() {
-  const [dialect, setDialect] = useState<DialectType>("vog");
-  const [mode, setMode] = useState<ModeType>("encode");
+  const {
+    dialect,
+    setDialect,
 
-  const [text, setText] = useState("");
-  const [copied, setCopied] = useState(false);
+    mode,
+    setMode,
 
-  const { history, create, toggleFavorite, clear } = useHistory();
+    text,
+    setText,
 
-  const vog = useMemo(() => new VogDialect(), []);
-  const num = useMemo(() => new NumDialect(), []);
+    output,
 
-  const engine = useMemo(
-    () => (dialect === "vog" ? vog : num),
-    [dialect, vog, num],
-  );
+    copied,
 
-  const output = useMemo(() => {
-    if (!text) return "";
+    copy,
+    paste,
+    clear,
+    swap,
+  } = useTranslator();
 
-    return mode === "encode" ? engine.encode(text) : engine.decode(text);
-  }, [mode, engine, text]);
+  const { history, create, toggleFavorite, clear: clearHistory } = useHistory();
 
-  useEffect(() => {
-    if (!text || !output) return;
+  async function handleSave() {
+    if (!text.trim()) return;
+    if (!output.trim()) return;
 
-    create({
+    const duplicated = history.find(
+      (item) =>
+        item.input === text &&
+        item.output === output &&
+        item.mode === mode &&
+        item.dialect === dialect,
+    );
+
+    if (duplicated) return;
+
+    await create({
       dialect,
       mode,
       input: text,
       output,
     });
-  }, [output]);
-
-  function handleCopy() {
-    navigator.clipboard.writeText(output);
-
-    setCopied(true);
-
-    setTimeout(() => {
-      setCopied(false);
-    }, 1500);
-  }
-
-  function handleClear() {
-    setText("");
-  }
-
-  function handlePaste() {
-    navigator.clipboard.readText().then(setText);
-  }
-
-  function handleSwap() {
-    setText(output);
-    setMode(mode === "encode" ? "decode" : "encode");
   }
 
   function handleLoad(item: any) {
@@ -76,12 +61,9 @@ function Translator() {
     setText(item.input);
   }
 
-  function clearHistory() {
-    clear();
-  }
+  const favorites = useMemo(() => history.filter((h) => h.favorite), [history]);
 
-  const favorites = history.filter((h) => h.favorite);
-  const normal = history.filter((h) => !h.favorite);
+  const normal = useMemo(() => history.filter((h) => !h.favorite), [history]);
 
   return (
     <div className={styles.container}>
@@ -126,11 +108,11 @@ function Translator() {
           <InputArea value={text} onChange={setText} />
 
           <div className={styles.actions}>
-            <button onClick={handlePaste}>📥 Colar</button>
+            <button onClick={paste}>📥 Colar</button>
 
-            <button onClick={handleClear}>🧹 Limpar</button>
+            <button onClick={clear}>🧹 Limpar</button>
 
-            <button onClick={handleSwap}>🔁 Inverter</button>
+            <button onClick={swap}>🔁 Inverter</button>
           </div>
         </div>
 
@@ -150,9 +132,13 @@ function Translator() {
           </AnimatePresence>
 
           <div className={styles.actions}>
-            <button onClick={handleCopy}>
+            <button onClick={copy}>
               <Copy size={14} />
               {copied ? " Copiado!" : " Copiar"}
+            </button>
+
+            <button onClick={handleSave}>
+              <Save size={14} /> Salvar
             </button>
           </div>
         </div>
