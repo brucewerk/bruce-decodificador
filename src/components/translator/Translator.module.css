@@ -271,3 +271,14 @@
 .historyItem button:hover {
   color: var(--accent);
 }
+
+.historyButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.emptyHistory {
+  padding: 24px;
+  text-align: center;
+  opacity: .65;
+}
