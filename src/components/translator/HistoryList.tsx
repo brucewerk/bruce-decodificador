@@ -66,15 +66,15 @@ export default function HistoryList({
         </strong>
 
         {editingId === item._id ? (
-          <div
-            style={{
-              display: "flex",
-              gap: 6,
-              marginTop: 6,
-              marginBottom: 6,
-            }}
-          >
+          <div className={styles.historyEditRow}>
+            <label
+              htmlFor={`history-title-${item._id}`}
+              className={styles.historyEditLabel}
+            >
+              Editar título
+            </label>
             <input
+              id={`history-title-${item._id}`}
               autoFocus
               value={editingTitle}
               onChange={(e) => setEditingTitle(e.target.value)}
@@ -89,12 +89,13 @@ export default function HistoryList({
                   setEditingTitle("");
                 }
               }}
-              style={{
-                flex: 1,
-              }}
+              className={styles.historyInput}
+              placeholder="Digite um título"
+              title="Digite um título"
             />
 
             <button
+              title="Salvar título"
               onClick={(e) => {
                 e.stopPropagation();
                 saveTitle(item._id);
@@ -104,6 +105,7 @@ export default function HistoryList({
             </button>
 
             <button
+              title="Cancelar edição"
               onClick={(e) => {
                 e.stopPropagation();
                 setEditingId("");
