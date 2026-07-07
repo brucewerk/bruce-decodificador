@@ -1,0 +1,129 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.65);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+
+  z-index: 9999;
+
+  animation: fadeIn .18s ease;
+}
+
+.dialog {
+  width: min(460px, calc(100vw - 32px));
+
+  background: #1e293b;
+
+  color: #f8fafc;
+
+  border: 1px solid #334155;
+
+  border-radius: 16px;
+
+  padding: 24px;
+
+  box-shadow:
+    0 24px 80px rgba(0,0,0,.45),
+    0 0 0 1px rgba(255,255,255,.04);
+
+  animation: dialogIn .18s ease;
+}
+
+.dialog h3 {
+  margin: 0 0 14px;
+
+  font-size: 20px;
+
+  color: #ffffff;
+}
+
+.dialog p {
+  margin: 0;
+
+  color: #cbd5e1;
+
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  margin-top: 28px;
+}
+
+.actions button {
+  min-width: 110px;
+
+  height: 42px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  font-size: 14px;
+
+  transition: .18s ease;
+}
+
+.cancel {
+  background: transparent;
+
+  color: #e2e8f0;
+
+  border: 1px solid #475569;
+}
+
+.cancel:hover {
+  background: #334155;
+
+  border-color: #64748b;
+}
+
+.confirm {
+  background: #dc2626;
+
+  color: white;
+
+  border: 1px solid #dc2626;
+}
+
+.confirm:hover {
+  background: #ef4444;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+
+    transform: scale(.94) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1) translateY(0);
+  }
+}

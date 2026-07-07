@@ -4,7 +4,10 @@
   gap: 24px;
 }
 
-/* Dialect cards */
+/* ===========================
+   DIALECTS
+=========================== */
+
 .dialects {
   display: flex;
   gap: 16px;
@@ -28,11 +31,11 @@
 
   min-width: 180px;
 
-  transition: 0.2s ease;
+  transition: all .2s ease;
 }
 
 .card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: var(--accent);
 }
 
@@ -46,111 +49,10 @@
   box-shadow: 0 0 0 1px var(--accent);
 }
 
-/* Layout */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
+/* ===========================
+   MODE
+=========================== */
 
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-
-  padding: 16px;
-}
-
-.panel h3 {
-  font-size: 14px;
-  margin-bottom: 10px;
-  color: var(--text-muted);
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Actions */
-.actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-  flex-wrap: wrap;
-}
-
-.actions button {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  color: var(--text);
-
-  padding: 8px 12px;
-  border-radius: 8px;
-
-  cursor: pointer;
-
-  font-size: 12px;
-
-  transition: 0.2s ease;
-}
-
-.actions button:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
-}
-
-/* Botões mais modernos */
-.actions button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-
-  background: linear-gradient(180deg, #111827, #0b1220);
-  border: 1px solid var(--border);
-  color: var(--text);
-
-  padding: 8px 12px;
-  border-radius: 10px;
-
-  cursor: pointer;
-
-  font-size: 12px;
-
-  transition: all 0.15s ease;
-}
-
-.actions button:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.2);
-}
-
-.actions button:active {
-  transform: translateY(0px);
-}
-
-/* Cards mais vivos */
-.card {
-  transition: all 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-}
-
-/* Panel leve glow quando ativo */
-.panel {
-  transition: all 0.2s ease;
-}
-
-.panel:hover {
-  border-color: rgba(34, 197, 94, 0.3);
-}
-
-/* MODE SWITCH */
 .modeSwitch {
   display: flex;
   justify-content: center;
@@ -169,7 +71,7 @@
 
   cursor: pointer;
 
-  transition: 0.2s ease;
+  transition: .2s;
 }
 
 .modeSwitch button:hover {
@@ -181,128 +83,341 @@
   box-shadow: 0 0 0 1px var(--accent);
 }
 
-/* HISTORY */
-.history {
-  margin-top: 30px;
+/* ===========================
+   GRID
+=========================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 12px;
+
+  padding: 16px;
+
+  transition: .2s;
+}
+
+.panel:hover {
+  border-color: rgba(34,197,94,.30);
+}
+
+.panel h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: var(--text-muted);
+}
+
+@media (max-width:768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===========================
+   ACTIONS
+=========================== */
+
+.actions {
+  display: flex;
+  gap: 10px;
+
+  margin-top: 12px;
+
+  flex-wrap: wrap;
+}
+
+.actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  background: linear-gradient(180deg,#111827,#0b1220);
+
+  border: 1px solid var(--border);
+
+  color: var(--text);
+
+  padding: 8px 12px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 12px;
+
+  transition: all .15s ease;
+}
+
+.actions button:hover {
+  transform: translateY(-2px);
+
+  border-color: var(--accent);
+
+  box-shadow: 0 0 0 1px rgba(34,197,94,.20);
+}
+
+.actions button:active {
+  transform: translateY(0);
+}
+/* ===========================
+   HISTORY
+=========================== */
+
+.history {
+  margin-top: 30px;
+
+  background: var(--panel);
+
+  border: 1px solid var(--border);
+
+  border-radius: 12px;
+
   padding: 16px;
 }
 
 .historyHeader {
   display: flex;
+
   justify-content: space-between;
+
   align-items: center;
 
-  margin-bottom: 12px;
+  gap: 12px;
+
+  margin-bottom: 14px;
 }
 
 .historyHeader h3 {
   display: flex;
+
   align-items: center;
+
   gap: 6px;
 
   font-size: 14px;
+
+  margin: 0;
 }
 
 .historyHeader button {
   background: transparent;
+
   border: 1px solid var(--border);
+
   color: var(--text);
 
-  padding: 6px 10px;
+  padding: 6px 12px;
+
   border-radius: 8px;
 
   cursor: pointer;
 
-  font-size: 12px;
+  transition: .2s;
+}
+
+.historyHeader button:hover {
+  border-color: var(--accent);
 }
 
 .historyList {
   display: flex;
+
   flex-direction: column;
-  gap: 10px;
+
+  gap: 12px;
 }
 
 .historyItem {
-  padding: 10px;
+  background: rgba(255,255,255,.02);
+
   border: 1px solid var(--border);
-  border-radius: 8px;
+
+  border-radius: 10px;
+
+  padding: 14px;
 
   cursor: pointer;
 
-  transition: 0.2s ease;
+  transition: all .18s ease;
 }
 
 .historyItem:hover {
   border-color: var(--accent);
-  transform: translateX(2px);
+
+  transform: translateX(3px);
 }
 
 .historyItem strong {
   display: block;
-  font-size: 12px;
+
   color: var(--accent);
-  margin-bottom: 4px;
+
+  font-size: 12px;
+
+  margin-bottom: 6px;
+}
+
+.historyTitle {
+  font-weight: 600;
+
+  color: var(--text);
+
+  margin-bottom: 8px;
+
+  font-size: 14px;
 }
 
 .historyItem span {
   display: block;
-  font-size: 12px;
+
   color: var(--text);
+
+  line-height: 1.45;
+
+  margin-bottom: 6px;
 }
 
 .historyItem small {
   display: block;
+
+  color: var(--text-muted);
+
+  font-size: 12px;
+
+  word-break: break-word;
+}
+
+.historyDate {
+  margin-top: 10px;
+
+  color: var(--text-muted);
+
   font-size: 11px;
-  color: var(--text-muted);
-}
-
-/* Favorite button inside item */
-.historyItem button {
-  margin-top: 8px;
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-.historyItem button:hover {
-  color: var(--accent);
-}
-
-.historyButtons {
-  display: flex;
-  gap: 8px;
 }
 
 .emptyHistory {
-  padding: 24px;
   text-align: center;
+
+  padding: 28px;
+
   opacity: .65;
 }
 
-/* ==========================================
+/* ===========================
+   HISTORY BUTTONS
+=========================== */
+
+.historyButtons {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 8px;
+
+  margin-top: 14px;
+}
+
+.historyIconButton {
+  width: 32px;
+
+  height: 32px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: transparent;
+
+  color: var(--text-muted);
+
+  border: 1px solid transparent;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: all .15s ease;
+}
+
+.historyIconButton:hover {
+  color: var(--accent);
+
+  border-color: var(--accent);
+
+  background: rgba(34,197,94,.08);
+}
+/* ===========================
+   HISTORY EDITOR
+=========================== */
+
+.historyEditor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 8px 0;
+}
+
+.historyEditorInput {
+  flex: 1;
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+
+  padding: 8px 10px;
+
+  font-size: 13px;
+
+  transition: border-color .15s ease,
+              box-shadow .15s ease;
+}
+
+.historyEditorInput:focus {
+  outline: none;
+
+  border-color: var(--accent);
+
+  box-shadow: 0 0 0 3px rgba(34,197,94,.15);
+}
+
+/* ===========================
    HISTORY TOOLBAR
-========================================== */
+=========================== */
 
 .historyToolbar {
   display: flex;
   align-items: center;
   gap: 12px;
+
   margin: 18px 0;
+
   flex-wrap: wrap;
 }
 
 .historyToolbar input {
   flex: 1;
+
   min-width: 260px;
 
   background: var(--panel);
+
   color: var(--text);
 
   border: 1px solid var(--border);
+
   border-radius: 10px;
 
   padding: 10px 14px;
@@ -314,14 +429,17 @@
 
 .historyToolbar input:focus {
   outline: none;
+
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, .12);
+
+  box-shadow: 0 0 0 3px rgba(34,197,94,.12);
 }
 
 .historyToolbar button {
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 6px;
 
   height: 42px;
@@ -333,6 +451,7 @@
   color: var(--text);
 
   border: 1px solid var(--border);
+
   border-radius: 10px;
 
   cursor: pointer;
@@ -345,6 +464,7 @@
 
 .historyToolbar button:hover {
   transform: translateY(-2px);
+
   border-color: var(--accent);
 }
 
@@ -352,45 +472,43 @@
   transform: translateY(0);
 }
 
-/* Mobile */
+/* ===========================
+   RESPONSIVE
+=========================== */
 
 @media (max-width: 700px) {
+
   .historyToolbar {
     flex-direction: column;
     align-items: stretch;
   }
 
   .historyToolbar input {
-    min-width: auto;
     width: 100%;
+    min-width: auto;
   }
 
   .historyToolbar button {
     width: 100%;
   }
-}
 
-.historyButtons {
-  margin-top: 10px;
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
+  .historyHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-.historyButtons button {
-  width: 30px;
-  height: 30px;
+  .historyButtons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  .historyEditor {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-  border-radius: 8px;
-  border: 1px solid transparent;
-
-  transition: .15s;
-}
-
-.historyButtons button:hover {
-  border-color: var(--accent);
+  .historyIconButton {
+    width: 100%;
+    height: 40px;
+  }
 }
