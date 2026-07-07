@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Star, StarOff, Trash2, Pencil, Check, X, Copy } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 import styles from "./Translator.module.css";
 
 import ConfirmDialog from "../common/ConfirmDialog";
 import Toast from "../common/Toast";
+import HistoryCardActions from "./HistoryCardActions";
 
 import { formatRelativeDate } from "../../utils/date";
 
@@ -75,12 +76,9 @@ export default function HistoryCard({
     onDelete(item._id);
   }
 
-  async function handleCopy(e: React.MouseEvent<HTMLButtonElement>) {
-    e.stopPropagation();
-
+  async function copyTranslation() {
     try {
       await navigator.clipboard.writeText(item.output);
-
       setToastOpen(true);
     } catch (error) {
       console.error(error);
@@ -116,21 +114,21 @@ export default function HistoryCard({
             />
 
             <button
-              title="Salvar"
               onClick={(e) => {
                 e.stopPropagation();
                 save();
               }}
+              title="Salvar"
             >
               <Check size={14} />
             </button>
 
             <button
-              title="Cancelar"
               onClick={(e) => {
                 e.stopPropagation();
                 cancel();
               }}
+              title="Cancelar"
             >
               <X size={14} />
             </button>
@@ -151,41 +149,16 @@ export default function HistoryCard({
           </>
         )}
 
-        <div className={styles.historyButtons}>
-          <button
-            title="Editar título"
-            onClick={(e) => {
-              e.stopPropagation();
-              setEditing(true);
-            }}
-          >
-            <Pencil size={14} />
-          </button>
-
-          <button title="Copiar tradução" onClick={handleCopy}>
-            <Copy size={14} />
-          </button>
-
-          <button
-            title={favorite ? "Remover dos favoritos" : "Favoritar"}
-            onClick={(e) => {
-              e.stopPropagation();
-              onFavorite(item._id);
-            }}
-          >
-            {favorite ? <StarOff size={14} /> : <Star size={14} />}
-          </button>
-
-          <button
-            title="Excluir"
-            onClick={(e) => {
-              e.stopPropagation();
-              setConfirmOpen(true);
-            }}
-          >
-            <Trash2 size={14} />
-          </button>
-        </div>
+        <HistoryCardActions
+          favorite={favorite}
+          onEdit={() => {
+            setEditing(true);
+            setTitle(item.title ?? "");
+          }}
+          onCopy={copyTranslation}
+          onFavorite={() => onFavorite(item._id)}
+          onDelete={() => setConfirmOpen(true)}
+        />
       </div>
 
       <ConfirmDialog
@@ -200,8 +173,8 @@ export default function HistoryCard({
 
       <Toast
         open={toastOpen}
-        message="Tradução copiada para a área de transferência."
         type="success"
+        message="Tradução copiada para a área de transferência."
       />
     </>
   );
