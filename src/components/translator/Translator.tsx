@@ -40,7 +40,9 @@ function Translator() {
 
   const {
     history,
+    loading,
     create,
+    update,
     toggleFavorite,
     remove,
     clear: clearHistory,
@@ -188,6 +190,7 @@ function Translator() {
         onFavorite={toggleFavorite}
         onDelete={remove}
         onClear={clearHistory}
+        onUpdate={update}
       />
     </div>
   );

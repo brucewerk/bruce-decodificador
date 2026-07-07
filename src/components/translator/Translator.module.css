@@ -282,3 +282,90 @@
   text-align: center;
   opacity: .65;
 }
+
+/* ==========================================
+   HISTORY TOOLBAR
+========================================== */
+
+.historyToolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.historyToolbar input {
+  flex: 1;
+  min-width: 260px;
+
+  background: var(--panel);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  padding: 10px 14px;
+
+  font-size: 14px;
+
+  transition: all .2s ease;
+}
+
+.historyToolbar input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, .12);
+}
+
+.historyToolbar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  height: 42px;
+
+  padding: 0 16px;
+
+  background: var(--panel);
+
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: all .18s ease;
+}
+
+.historyToolbar button:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.historyToolbar button:active {
+  transform: translateY(0);
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .historyToolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .historyToolbar input {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .historyToolbar button {
+    width: 100%;
+  }
+}
