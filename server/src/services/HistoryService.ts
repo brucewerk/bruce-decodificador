@@ -8,6 +8,7 @@ export interface CreateHistoryDTO {
   title?: string;
   tags?: string[];
   favorite?: boolean;
+  pinned?: boolean;
 }
 
 export interface UpdateHistoryDTO {
@@ -18,6 +19,8 @@ export interface UpdateHistoryDTO {
 class HistoryService {
   async findAll() {
     return History.find().sort({
+      pinned: -1,
+      favorite: -1,
       createdAt: -1,
     });
   }
@@ -37,6 +40,8 @@ class HistoryService {
       tags: data.tags ?? [],
 
       favorite: data.favorite ?? false,
+
+      pinned: data.pinned ?? false,
     });
   }
 
@@ -68,6 +73,20 @@ class HistoryService {
     }
 
     item.favorite = !item.favorite;
+
+    await item.save();
+
+    return item;
+  }
+
+  async togglePinned(id: string) {
+    const item = await History.findById(id);
+
+    if (!item) {
+      throw new Error("Registro não encontrado.");
+    }
+
+    item.pinned = !item.pinned;
 
     await item.save();
 

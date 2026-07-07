@@ -11,6 +11,8 @@ router.patch("/:id", HistoryController.update);
 
 router.patch("/:id/favorite", HistoryController.toggleFavorite);
 
+router.patch("/:id/pin", HistoryController.update);
+
 router.delete("/:id", HistoryController.delete);
 
 router.delete("/", HistoryController.clear);
