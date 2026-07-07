@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Star, StarOff, Trash2, Pencil, Check, X, Copy } from "lucide-react";
 
 import styles from "./Translator.module.css";
 
 import ConfirmDialog from "../common/ConfirmDialog";
+import Toast from "../common/Toast";
 
 import { formatRelativeDate } from "../../utils/date";
 
@@ -14,7 +15,9 @@ type Props = {
   favorite: boolean;
 
   onLoad(item: HistoryItem): void;
+
   onFavorite(id: string): void;
+
   onDelete(id: string): void;
 
   onUpdate(
@@ -25,14 +28,6 @@ type Props = {
     },
   ): Promise<unknown>;
 };
-
-async function copy(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch (error) {
-    console.error(error);
-  }
-}
 
 export default function HistoryCard({
   item,
@@ -47,6 +42,20 @@ export default function HistoryCard({
   const [title, setTitle] = useState(item.title ?? "");
 
   const [confirmOpen, setConfirmOpen] = useState(false);
+
+  const [toastOpen, setToastOpen] = useState(false);
+
+  useEffect(() => {
+    if (!toastOpen) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setToastOpen(false);
+    }, 2000);
+
+    return () => window.clearTimeout(timer);
+  }, [toastOpen]);
 
   async function save() {
     await onUpdate(item._id, {
@@ -64,6 +73,18 @@ export default function HistoryCard({
   function remove() {
     setConfirmOpen(false);
     onDelete(item._id);
+  }
+
+  async function handleCopy(e: React.MouseEvent<HTMLButtonElement>) {
+    e.stopPropagation();
+
+    try {
+      await navigator.clipboard.writeText(item.output);
+
+      setToastOpen(true);
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   return (
@@ -84,9 +105,13 @@ export default function HistoryCard({
               onClick={(e) => e.stopPropagation()}
               onChange={(e) => setTitle(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") save();
+                if (e.key === "Enter") {
+                  save();
+                }
 
-                if (e.key === "Escape") cancel();
+                if (e.key === "Escape") {
+                  cancel();
+                }
               }}
             />
 
@@ -137,13 +162,7 @@ export default function HistoryCard({
             <Pencil size={14} />
           </button>
 
-          <button
-            title="Copiar tradução"
-            onClick={(e) => {
-              e.stopPropagation();
-              copy(item.output);
-            }}
-          >
+          <button title="Copiar tradução" onClick={handleCopy}>
             <Copy size={14} />
           </button>
 
@@ -177,6 +196,12 @@ export default function HistoryCard({
         cancelText="Cancelar"
         onConfirm={remove}
         onCancel={() => setConfirmOpen(false)}
+      />
+
+      <Toast
+        open={toastOpen}
+        message="Tradução copiada para a área de transferência."
+        type="success"
       />
     </>
   );
