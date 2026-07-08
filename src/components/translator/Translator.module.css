@@ -512,3 +512,56 @@
     height: 40px;
   }
 }
+
+.tagsEditor {
+  margin-top: 10px;
+}
+
+.tagsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.tagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 4px 10px;
+
+  border-radius: 999px;
+
+  background: rgba(0, 170, 255, .15);
+
+  color: #5bc0ff;
+
+  font-size: .75rem;
+}
+
+.tagChip button {
+  border: none;
+
+  background: transparent;
+
+  color: inherit;
+
+  cursor: pointer;
+
+  font-weight: bold;
+}
+
+.tagsInputRow {
+  display: flex;
+
+  gap: 8px;
+}
+
+.tagsInputRow input {
+  flex: 1;
+}
+
+.tagsInputRow button {
+  width: 34px;
+}

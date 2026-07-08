@@ -6,6 +6,7 @@ import styles from "./Translator.module.css";
 import ConfirmDialog from "../common/ConfirmDialog";
 import Toast from "../common/Toast";
 import HistoryCardActions from "./HistoryCardActions";
+import HistoryTagsEditor from "./HistoryTagsEditor";
 
 import { formatRelativeDate } from "../../utils/date";
 
@@ -18,8 +19,6 @@ type Props = {
   onLoad(item: HistoryItem): void;
 
   onFavorite(id: string): void;
-
-  onPin(id: string): void;
 
   onDelete(id: string): void;
 
@@ -37,13 +36,14 @@ export default function HistoryCard({
   favorite,
   onLoad,
   onFavorite,
-  onPin,
   onDelete,
   onUpdate,
 }: Props) {
   const [editing, setEditing] = useState(false);
 
   const [title, setTitle] = useState(item.title ?? "");
+
+  const [tags, setTags] = useState<string[]>(item.tags ?? []);
 
   const [confirmOpen, setConfirmOpen] = useState(false);
 
@@ -61,9 +61,15 @@ export default function HistoryCard({
     return () => window.clearTimeout(timer);
   }, [toastOpen]);
 
+  useEffect(() => {
+    setTitle(item.title ?? "");
+    setTags(item.tags ?? []);
+  }, [item]);
+
   async function save() {
     await onUpdate(item._id, {
       title: title.trim(),
+      tags,
     });
 
     setEditing(false);
@@ -71,6 +77,7 @@ export default function HistoryCard({
 
   function cancel() {
     setTitle(item.title ?? "");
+    setTags(item.tags ?? []);
     setEditing(false);
   }
 
@@ -90,58 +97,56 @@ export default function HistoryCard({
 
   return (
     <>
-      <div
-        className={`${styles.historyItem} ${
-          item.pinned ? styles.historyPinned : ""
-        }`}
-        onClick={() => onLoad(item)}
-      >
+      <div className={styles.historyItem} onClick={() => onLoad(item)}>
         <strong>
-          {item.pinned ? "📌 " : ""}
           {favorite ? "⭐ " : ""}
           {item.mode.toUpperCase()} · {item.dialect.toUpperCase()}
         </strong>
 
         {editing ? (
-          <div className={styles.historyEditRow}>
-            <input
-              autoFocus
-              className={styles.historyInput}
-              value={title}
-              placeholder="Digite um título"
-              onClick={(e) => e.stopPropagation()}
-              onChange={(e) => setTitle(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
+          <>
+            <div className={styles.historyEditRow}>
+              <input
+                autoFocus
+                className={styles.historyInput}
+                value={title}
+                placeholder="Digite um título"
+                onClick={(e) => e.stopPropagation()}
+                onChange={(e) => setTitle(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    save();
+                  }
+
+                  if (e.key === "Escape") {
+                    cancel();
+                  }
+                }}
+              />
+
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
                   save();
-                }
+                }}
+                title="Salvar"
+              >
+                <Check size={14} />
+              </button>
 
-                if (e.key === "Escape") {
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
                   cancel();
-                }
-              }}
-            />
+                }}
+                title="Cancelar"
+              >
+                <X size={14} />
+              </button>
+            </div>
 
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                save();
-              }}
-              title="Salvar"
-            >
-              <Check size={14} />
-            </button>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                cancel();
-              }}
-              title="Cancelar"
-            >
-              <X size={14} />
-            </button>
-          </div>
+            <HistoryTagsEditor tags={tags} onChange={setTags} />
+          </>
         ) : (
           <>
             {item.title && (
@@ -151,6 +156,16 @@ export default function HistoryCard({
             <span>{item.input}</span>
 
             <small>{item.output}</small>
+
+            {item.tags.length > 0 && (
+              <div className={styles.tagsList}>
+                {item.tags.map((tag) => (
+                  <span key={tag} className={styles.tagChip}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
 
             <div className={styles.historyDate}>
               {formatRelativeDate(item.createdAt)}
@@ -164,10 +179,11 @@ export default function HistoryCard({
           onEdit={() => {
             setEditing(true);
             setTitle(item.title ?? "");
+            setTags(item.tags ?? []);
           }}
           onCopy={copyTranslation}
           onFavorite={() => onFavorite(item._id)}
-          onPin={() => onPin(item._id)}
+          onPin={() => {}}
           onDelete={() => setConfirmOpen(true)}
         />
       </div>
