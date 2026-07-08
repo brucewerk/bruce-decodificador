@@ -33,13 +33,19 @@ export default function HistoryTagsEditor({ tags, onChange }: Props) {
   }
 
   return (
-    <div className={styles.tagsEditor}>
+    <div className={styles.tagsEditor} onClick={(e) => e.stopPropagation()}>
       <div className={styles.tagsList}>
         {tags.map((tag) => (
           <span key={tag} className={styles.tagChip}>
             {tag}
 
-            <button type="button" onClick={() => removeTag(tag)}>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                removeTag(tag);
+              }}
+            >
               ×
             </button>
           </span>
@@ -50,6 +56,7 @@ export default function HistoryTagsEditor({ tags, onChange }: Props) {
         <input
           value={value}
           placeholder="Adicionar tag..."
+          onClick={(e) => e.stopPropagation()}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
@@ -59,7 +66,13 @@ export default function HistoryTagsEditor({ tags, onChange }: Props) {
           }}
         />
 
-        <button type="button" onClick={addTag}>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            addTag();
+          }}
+        >
           +
         </button>
       </div>

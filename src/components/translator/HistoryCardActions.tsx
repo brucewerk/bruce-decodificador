@@ -4,17 +4,11 @@ import styles from "./Translator.module.css";
 
 type Props = {
   favorite: boolean;
-
   pinned: boolean;
-
   onEdit(): void;
-
   onCopy(): void;
-
   onFavorite(): void;
-
   onPin(): void;
-
   onDelete(): void;
 };
 
@@ -52,7 +46,7 @@ export default function HistoryCardActions({
       </button>
 
       <button
-        className={styles.historyIconButton}
+        className={`${styles.historyIconButton} ${favorite ? styles.activeFavorite : ""}`}
         title={favorite ? "Remover dos favoritos" : "Favoritar"}
         onClick={(e) => {
           e.stopPropagation();
@@ -63,7 +57,7 @@ export default function HistoryCardActions({
       </button>
 
       <button
-        className={styles.historyIconButton}
+        className={`${styles.historyIconButton} ${pinned ? styles.activePin : ""}`}
         title={pinned ? "Desafixar" : "Fixar no topo"}
         onClick={(e) => {
           e.stopPropagation();

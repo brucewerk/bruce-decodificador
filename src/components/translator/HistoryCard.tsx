@@ -20,6 +20,8 @@ type Props = {
 
   onFavorite(id: string): void;
 
+  onPin(id: string): void;
+
   onDelete(id: string): void;
 
   onUpdate(
@@ -36,18 +38,24 @@ export default function HistoryCard({
   favorite,
   onLoad,
   onFavorite,
+  onPin,
   onDelete,
   onUpdate,
 }: Props) {
   const [editing, setEditing] = useState(false);
-
   const [title, setTitle] = useState(item.title ?? "");
-
   const [tags, setTags] = useState<string[]>(item.tags ?? []);
-
   const [confirmOpen, setConfirmOpen] = useState(false);
-
   const [toastOpen, setToastOpen] = useState(false);
+
+  // Debug: Log quando o item muda
+  useEffect(() => {
+    console.log(`📌 HistoryCard ${item._id}:`, {
+      favorite: item.favorite,
+      pinned: item.pinned,
+      title: item.title,
+    });
+  }, [item]);
 
   useEffect(() => {
     if (!toastOpen) {
@@ -62,9 +70,11 @@ export default function HistoryCard({
   }, [toastOpen]);
 
   useEffect(() => {
-    setTitle(item.title ?? "");
-    setTags(item.tags ?? []);
-  }, [item]);
+    if (!editing) {
+      setTitle(item.title ?? "");
+      setTags(item.tags ?? []);
+    }
+  }, [item, editing]);
 
   async function save() {
     await onUpdate(item._id, {
@@ -78,6 +88,7 @@ export default function HistoryCard({
   function cancel() {
     setTitle(item.title ?? "");
     setTags(item.tags ?? []);
+
     setEditing(false);
   }
 
@@ -95,11 +106,25 @@ export default function HistoryCard({
     }
   }
 
+  function handleFavorite() {
+    console.log(`⭐ Toggle favorite: ${item._id}`, item.favorite);
+    onFavorite(item._id);
+  }
+
+  function handlePin() {
+    console.log(`📌 Toggle pin: ${item._id}`, item.pinned);
+    onPin(item._id);
+  }
+
   return (
     <>
-      <div className={styles.historyItem} onClick={() => onLoad(item)}>
+      <div
+        className={`${styles.historyItem} ${item.pinned ? styles.pinned : ""}`}
+        onClick={() => onLoad(item)}
+      >
         <strong>
           {favorite ? "⭐ " : ""}
+          {item.pinned ? "📌 " : ""}
           {item.mode.toUpperCase()} · {item.dialect.toUpperCase()}
         </strong>
 
@@ -178,12 +203,10 @@ export default function HistoryCard({
           pinned={item.pinned}
           onEdit={() => {
             setEditing(true);
-            setTitle(item.title ?? "");
-            setTags(item.tags ?? []);
           }}
           onCopy={copyTranslation}
-          onFavorite={() => onFavorite(item._id)}
-          onPin={() => {}}
+          onFavorite={handleFavorite}
+          onPin={handlePin}
           onDelete={() => setConfirmOpen(true)}
         />
       </div>

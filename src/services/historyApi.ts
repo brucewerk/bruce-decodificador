@@ -1,56 +1,55 @@
 import { api } from "./api";
+import type { PaginatedResponse } from "./api";
 
 export type HistoryItem = {
   _id: string;
-
   dialect: "vog" | "num";
-
   mode: "encode" | "decode";
-
   input: string;
-
   output: string;
-
   title: string;
-
   tags: string[];
-
   favorite: boolean;
-
   pinned: boolean;
-
   createdAt: string;
-
   updatedAt: string;
 };
 
 export type CreateHistoryDTO = {
   dialect: "vog" | "num";
-
   mode: "encode" | "decode";
-
   input: string;
-
   output: string;
-
   title?: string;
-
   tags?: string[];
-
   favorite?: boolean;
-
   pinned?: boolean;
 };
 
 export type UpdateHistoryDTO = {
   title?: string;
-
   tags?: string[];
 };
 
+export interface HistoryFilters {
+  page?: number;
+  limit?: number;
+  search?: string;
+  onlyFavorites?: boolean;
+}
+
 export const historyApi = {
-  async findAll() {
-    return api.get<HistoryItem[]>("/history");
+  async findAll(filters?: HistoryFilters) {
+    const params = new URLSearchParams();
+    if (filters?.page) params.append("page", String(filters.page));
+    if (filters?.limit) params.append("limit", String(filters.limit));
+    if (filters?.search) params.append("search", filters.search);
+    if (filters?.onlyFavorites) params.append("onlyFavorites", "true");
+
+    const query = params.toString() ? `?${params.toString()}` : "";
+    return api.get<PaginatedResponse<HistoryItem> | HistoryItem[]>(
+      `/history${query}`,
+    );
   },
 
   async create(data: CreateHistoryDTO) {
@@ -75,5 +74,9 @@ export const historyApi = {
 
   async clear() {
     return api.delete<void>("/history");
+  },
+
+  async getStats() {
+    return api.get<{ total: number }>("/history/stats");
   },
 };

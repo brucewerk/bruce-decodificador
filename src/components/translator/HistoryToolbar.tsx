@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import styles from "./Translator.module.css";
 
 type Props = {
@@ -5,7 +6,8 @@ type Props = {
   onQueryChange(value: string): void;
   onlyFavorites: boolean;
   onToggleFavorites(): void;
-  onClear(): void;
+  onClearSearch(): void; // Renomeado para deixar claro que é busca
+  total?: number;
 };
 
 export default function HistoryToolbar({
@@ -13,22 +15,35 @@ export default function HistoryToolbar({
   onQueryChange,
   onlyFavorites,
   onToggleFavorites,
-  onClear,
+  onClearSearch,
+  total = 0,
 }: Props) {
   return (
     <div className={styles.historyToolbar}>
-      <input
-        type="text"
-        placeholder="🔍 Pesquisar..."
-        value={query}
-        onChange={(e) => onQueryChange(e.target.value)}
-      />
-
-      <button onClick={onToggleFavorites}>
-        {onlyFavorites ? "⭐ Todos" : "⭐ Favoritos"}
+      <div className={styles.searchWrapper}>
+        <input
+          type="text"
+          placeholder="🔍 Pesquisar..."
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
+        />
+        {query && (
+          <button
+            className={styles.clearSearch}
+            onClick={onClearSearch}
+            title="Limpar busca"
+          >
+            <X size={14} />
+          </button>
+        )}
+      </div>
+      <button
+        className={onlyFavorites ? styles.activeFilter : ""}
+        onClick={onToggleFavorites}
+      >
+        {onlyFavorites ? "⭐ Favoritos" : "⭐ Todos"}
       </button>
-
-      <button onClick={onClear}>🧹 Limpar</button>
+      <span className={styles.historyStats}>{total} itens</span>
     </div>
   );
 }

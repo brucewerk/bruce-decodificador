@@ -1,5 +1,13 @@
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3333/api/v1";
 
+export interface PaginatedResponse<T> {
+  items: T[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
 async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`${API_URL}${endpoint}`, {
     headers: {
@@ -10,7 +18,8 @@ async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
   });
 
   if (!response.ok) {
-    throw new Error(`Erro ${response.status}`);
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.message || `Erro ${response.status}`);
   }
 
   if (response.status === 204) {
