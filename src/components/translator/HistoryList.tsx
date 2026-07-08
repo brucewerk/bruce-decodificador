@@ -14,6 +14,8 @@ type Props = {
 
   onFavorite(id: string): void;
 
+  onPin(id: string): void;
+
   onDelete(id: string): void;
 
   onClear(): void;
@@ -32,6 +34,7 @@ export default function HistoryList({
   history,
   onLoad,
   onFavorite,
+  onPin,
   onDelete,
   onClear,
   onUpdate,
@@ -54,6 +57,7 @@ export default function HistoryList({
                 favorite={true}
                 onLoad={onLoad}
                 onFavorite={onFavorite}
+                onPin={onPin}
                 onDelete={onDelete}
                 onUpdate={onUpdate}
               />
@@ -81,6 +85,7 @@ export default function HistoryList({
               favorite={false}
               onLoad={onLoad}
               onFavorite={onFavorite}
+              onPin={onPin}
               onDelete={onDelete}
               onUpdate={onUpdate}
             />

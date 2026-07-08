@@ -23,7 +23,6 @@ class HistoryController {
   async update(req: Request, res: Response, next: NextFunction) {
     try {
       const item = await HistoryService.update(req.params.id, req.body);
-
       return res.json(item);
     } catch (error) {
       next(error);
@@ -33,7 +32,15 @@ class HistoryController {
   async toggleFavorite(req: Request, res: Response, next: NextFunction) {
     try {
       const item = await HistoryService.toggleFavorite(req.params.id);
+      return res.json(item);
+    } catch (error) {
+      next(error);
+    }
+  }
 
+  async togglePinned(req: Request, res: Response, next: NextFunction) {
+    try {
+      const item = await HistoryService.togglePinned(req.params.id);
       return res.json(item);
     } catch (error) {
       next(error);

@@ -17,7 +17,11 @@ export type HistoryItem = {
 
   favorite: boolean;
 
+  pinned: boolean;
+
   createdAt: string;
+
+  updatedAt: string;
 };
 
 export type CreateHistoryDTO = {
@@ -34,6 +38,8 @@ export type CreateHistoryDTO = {
   tags?: string[];
 
   favorite?: boolean;
+
+  pinned?: boolean;
 };
 
 export type UpdateHistoryDTO = {
@@ -57,6 +63,10 @@ export const historyApi = {
 
   async toggleFavorite(id: string) {
     return api.patch<HistoryItem>(`/history/${id}/favorite`);
+  },
+
+  async togglePinned(id: string) {
+    return api.patch<HistoryItem>(`/history/${id}/pin`);
   },
 
   async delete(id: string) {

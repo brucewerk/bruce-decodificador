@@ -40,10 +40,10 @@ function Translator() {
 
   const {
     history,
-    loading,
     create,
     update,
     toggleFavorite,
+    togglePinned,
     remove,
     clear: clearHistory,
   } = useHistory();
@@ -83,18 +83,26 @@ function Translator() {
     }
   }
 
-  function handleLoad(item: TranslationHistory) {
+  function handleLoad(item: Omit<TranslationHistory, "id">) {
     setDialect(item.dialect);
     setMode(item.mode);
     setText(item.input);
   }
 
-  const favorites = useMemo(
-    () => filtered.filter((h) => h.favorite),
+  const pinned = useMemo(
+    () => filtered.filter((item) => item.pinned),
     [filtered],
   );
 
-  const normal = useMemo(() => filtered.filter((h) => !h.favorite), [filtered]);
+  const favorites = useMemo(
+    () => filtered.filter((item) => item.favorite && !item.pinned),
+    [filtered],
+  );
+
+  const normal = useMemo(
+    () => filtered.filter((item) => !item.favorite && !item.pinned),
+    [filtered],
+  );
 
   return (
     <div className={styles.container}>
@@ -184,10 +192,11 @@ function Translator() {
       />
 
       <HistoryList
-        favorites={favorites}
+        favorites={[...pinned, ...favorites]}
         history={normal}
         onLoad={handleLoad}
         onFavorite={toggleFavorite}
+        onPin={togglePinned}
         onDelete={remove}
         onClear={clearHistory}
         onUpdate={update}

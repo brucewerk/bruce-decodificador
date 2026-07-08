@@ -24,7 +24,11 @@ export function useHistory() {
   }, []);
 
   useEffect(() => {
-    load();
+    const loadHistory = async () => {
+      await load();
+    };
+
+    loadHistory();
   }, [load]);
 
   const create = useCallback(async (data: CreateHistoryDTO) => {
@@ -51,6 +55,18 @@ export function useHistory() {
     setHistory((prev) =>
       prev.map((item) => (item._id === id ? updated : item)),
     );
+
+    return updated;
+  }, []);
+
+  const togglePinned = useCallback(async (id: string) => {
+    const updated = await historyApi.togglePinned(id);
+
+    setHistory((prev) =>
+      prev.map((item) => (item._id === id ? updated : item)),
+    );
+
+    return updated;
   }, []);
 
   const remove = useCallback(async (id: string) => {
@@ -74,6 +90,7 @@ export function useHistory() {
     update,
 
     toggleFavorite,
+    togglePinned,
 
     remove,
 

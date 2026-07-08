@@ -19,6 +19,8 @@ type Props = {
 
   onFavorite(id: string): void;
 
+  onPin(id: string): void;
+
   onDelete(id: string): void;
 
   onUpdate(
@@ -35,6 +37,7 @@ export default function HistoryCard({
   favorite,
   onLoad,
   onFavorite,
+  onPin,
   onDelete,
   onUpdate,
 }: Props) {
@@ -87,8 +90,14 @@ export default function HistoryCard({
 
   return (
     <>
-      <div className={styles.historyItem} onClick={() => onLoad(item)}>
+      <div
+        className={`${styles.historyItem} ${
+          item.pinned ? styles.historyPinned : ""
+        }`}
+        onClick={() => onLoad(item)}
+      >
         <strong>
+          {item.pinned ? "📌 " : ""}
           {favorite ? "⭐ " : ""}
           {item.mode.toUpperCase()} · {item.dialect.toUpperCase()}
         </strong>
@@ -151,12 +160,14 @@ export default function HistoryCard({
 
         <HistoryCardActions
           favorite={favorite}
+          pinned={item.pinned}
           onEdit={() => {
             setEditing(true);
             setTitle(item.title ?? "");
           }}
           onCopy={copyTranslation}
           onFavorite={() => onFavorite(item._id)}
+          onPin={() => onPin(item._id)}
           onDelete={() => setConfirmOpen(true)}
         />
       </div>
