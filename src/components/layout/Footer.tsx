@@ -5,7 +5,11 @@ function Footer() {
     <footer className={styles.footer}>
       <p>
         Desenvolvido por{" "}
-        <a href="https://klingklang.free.nf" target="_blank">
+        <a
+          href="https://klingklang.free.nf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           BruCe
         </a>{" "}
         - 2026

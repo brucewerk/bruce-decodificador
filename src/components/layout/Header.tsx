@@ -7,7 +7,6 @@ function Header() {
         <h1>BruCe</h1>
         <span>DECODIFICADOR</span>
       </div>
-
       <p className={styles.subtitle}>Tradução • Criptografia • Aprendizado</p>
     </header>
   );

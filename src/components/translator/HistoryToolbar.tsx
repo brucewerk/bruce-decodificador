@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { X, Download, Upload } from "lucide-react";
 import styles from "./Translator.module.css";
 
 type Props = {
@@ -6,7 +6,9 @@ type Props = {
   onQueryChange(value: string): void;
   onlyFavorites: boolean;
   onToggleFavorites(): void;
-  onClearSearch(): void; // Renomeado para deixar claro que é busca
+  onClearSearch(): void;
+  onExport?: () => void;
+  onImport?: (file: File) => void;
   total?: number;
 };
 
@@ -16,8 +18,18 @@ export default function HistoryToolbar({
   onlyFavorites,
   onToggleFavorites,
   onClearSearch,
+  onExport,
+  onImport,
   total = 0,
 }: Props) {
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file && onImport) {
+      onImport(file);
+    }
+    e.target.value = "";
+  };
+
   return (
     <div className={styles.historyToolbar}>
       <div className={styles.searchWrapper}>
@@ -43,6 +55,25 @@ export default function HistoryToolbar({
       >
         {onlyFavorites ? "⭐ Favoritos" : "⭐ Todos"}
       </button>
+
+      {onExport && (
+        <button onClick={onExport} title="Exportar histórico">
+          <Download size={14} /> Exportar
+        </button>
+      )}
+
+      {onImport && (
+        <label className={styles.importButton} title="Importar histórico">
+          <Upload size={14} /> Importar
+          <input
+            type="file"
+            accept=".json"
+            onChange={handleImport}
+            style={{ display: "none" }}
+          />
+        </label>
+      )}
+
       <span className={styles.historyStats}>{total} itens</span>
     </div>
   );

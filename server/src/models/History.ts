@@ -11,7 +11,7 @@ const HistorySchema = new Schema(
     dialect: {
       type: String,
       required: true,
-      enum: ["vog", "num"],
+      enum: ["vog", "num", "base64", "rot13", "morse"],
     },
 
     mode: {

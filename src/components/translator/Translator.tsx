@@ -15,7 +15,13 @@ import { useKeyboardShortcuts } from "../../hooks/useKeyboardShortcuts";
 
 import { notify } from "../../services/notify";
 
-import type { TranslationHistory } from "../../types/history";
+const DIALECTS = [
+  { id: "vog" as const, label: "🔐 VOG", desc: "Vogais expandida" },
+  { id: "num" as const, label: "🔢 NUM", desc: "Alfabeto numérico" },
+  { id: "base64" as const, label: "📦 Base64", desc: "Codificação Base64" },
+  { id: "rot13" as const, label: "🔄 ROT13", desc: "Cifra de César 13" },
+  { id: "morse" as const, label: "📡 Morse", desc: "Código Morse" },
+];
 
 function Translator() {
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -47,6 +53,8 @@ function Translator() {
     togglePinned,
     remove,
     clear: clearHistory,
+    exportHistory,
+    importHistory,
   } = useHistory();
 
   const {
@@ -105,7 +113,7 @@ function Translator() {
     }
   }
 
-  function handleLoad(item: Omit<TranslationHistory, "id">) {
+  function handleLoad(item: any) {
     setDialect(item.dialect);
     setMode(item.mode);
     setText(item.input);
@@ -150,20 +158,16 @@ function Translator() {
       </div>
 
       <div className={styles.dialects}>
-        <button
-          className={`${styles.card} ${dialect === "vog" ? styles.active : ""}`}
-          onClick={() => setDialect("vog")}
-        >
-          🔐 VOG
-          <span>Vogais expandida</span>
-        </button>
-        <button
-          className={`${styles.card} ${dialect === "num" ? styles.active : ""}`}
-          onClick={() => setDialect("num")}
-        >
-          🔢 NUM
-          <span>Alfabeto numérico</span>
-        </button>
+        {DIALECTS.map((d) => (
+          <button
+            key={d.id}
+            className={`${styles.card} ${dialect === d.id ? styles.active : ""}`}
+            onClick={() => setDialect(d.id)}
+          >
+            {d.label}
+            <span>{d.desc}</span>
+          </button>
+        ))}
       </div>
 
       <div className={styles.grid}>
@@ -215,11 +219,13 @@ function Translator() {
         onlyFavorites={onlyFavorites}
         onToggleFavorites={toggleFavorites}
         onClearSearch={clearSearch}
+        onExport={exportHistory}
+        onImport={importHistory}
         total={total}
       />
 
       <HistoryList
-        favorites={[...pinned, ...favorites]} // Pinned primeiro
+        favorites={[...pinned, ...favorites]}
         history={normal}
         onLoad={handleLoad}
         onFavorite={toggleFavorite}

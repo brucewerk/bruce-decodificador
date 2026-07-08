@@ -16,7 +16,7 @@ export function errorHandler(
     });
   }
 
-  // Erro do MongoDB
+  // Erro do MongoDB - CastError (ID inválido)
   if (error.name === "CastError") {
     return res.status(400).json({
       success: false,

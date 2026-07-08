@@ -17,7 +17,7 @@ export function useHistory() {
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState("");
   const [onlyFavorites, setOnlyFavorites] = useState(false);
-  const [refreshKey, setRefreshKey] = useState(0); // Força recarga
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const load = useCallback(async (filters?: HistoryFilters) => {
     setLoading(true);
@@ -68,7 +68,6 @@ export function useHistory() {
       const created = await historyApi.create(data);
       setHistory((prev) => [created, ...prev]);
       setTotal((prev) => prev + 1);
-      // Recarrega para garantir consistência
       setRefreshKey((prev) => prev + 1);
       return created;
     } catch (error) {
@@ -95,7 +94,6 @@ export function useHistory() {
       setLoading(true);
       const updated = await historyApi.toggleFavorite(id);
 
-      // Atualiza o estado local
       setHistory((prev) => {
         const newHistory = prev.map((item) =>
           item._id === id ? updated : item,
@@ -103,14 +101,11 @@ export function useHistory() {
         return newHistory;
       });
 
-      // Notifica o usuário
       notify.success(
         updated.favorite
           ? "⭐ Adicionado aos favoritos!"
           : "⭐ Removido dos favoritos",
       );
-
-      // Recarrega para garantir consistência com o backend
       setRefreshKey((prev) => prev + 1);
 
       return updated;
@@ -128,7 +123,6 @@ export function useHistory() {
       setLoading(true);
       const updated = await historyApi.togglePinned(id);
 
-      // Atualiza o estado local
       setHistory((prev) => {
         const newHistory = prev.map((item) =>
           item._id === id ? updated : item,
@@ -136,10 +130,7 @@ export function useHistory() {
         return newHistory;
       });
 
-      // Notifica o usuário
       notify.success(updated.pinned ? "📌 Fixado!" : "📌 Desfixado");
-
-      // Recarrega para garantir consistência com o backend
       setRefreshKey((prev) => prev + 1);
 
       return updated;
@@ -181,6 +172,62 @@ export function useHistory() {
     setRefreshKey((prev) => prev + 1);
   }, []);
 
+  // Exportar histórico
+  const exportHistory = useCallback(() => {
+    try {
+      const data = JSON.stringify(history, null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `bruce-history-${new Date().toISOString().split("T")[0]}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      notify.success("Histórico exportado!");
+    } catch (error) {
+      console.error("Erro ao exportar:", error);
+      notify.error("Erro ao exportar histórico");
+    }
+  }, [history]);
+
+  // Importar histórico
+  const importHistory = useCallback(
+    async (file: File) => {
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+
+        if (!Array.isArray(data)) {
+          throw new Error("Formato inválido");
+        }
+
+        let imported = 0;
+        for (const item of data) {
+          try {
+            await create({
+              dialect: item.dialect || "vog",
+              mode: item.mode || "encode",
+              input: item.input || "",
+              output: item.output || "",
+              title: item.title || "",
+              tags: item.tags || [],
+            });
+            imported++;
+          } catch (e) {
+            console.error("Erro ao importar item:", e);
+          }
+        }
+
+        notify.success(`${imported} de ${data.length} itens importados!`);
+        refresh();
+      } catch (error) {
+        console.error("Erro ao importar:", error);
+        notify.error("Erro ao importar histórico");
+      }
+    },
+    [create, refresh],
+  );
+
   return {
     history,
     loading,
@@ -200,5 +247,7 @@ export function useHistory() {
     togglePinned,
     remove,
     clear,
+    exportHistory,
+    importHistory,
   };
 }

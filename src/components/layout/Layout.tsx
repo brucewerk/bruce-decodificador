@@ -10,9 +10,7 @@ function Layout({ children }: Props) {
   return (
     <div className={styles.container}>
       <Header />
-
       <main className={styles.main}>{children}</main>
-
       <Footer />
     </div>
   );

@@ -4,16 +4,21 @@
   --bg-primary: #111827;
   --bg-secondary: #1f2937;
   --bg-card: #273549;
-
   --text-primary: #f9fafb;
   --text-secondary: #cbd5e1;
-
   --accent: #10b981;
   --accent-hover: #059669;
-
   --border: #374151;
-
   --link: #f59e0b;
+
+  /* Aliases para compatibilidade com componentes */
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --font-title: "Orbitron", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
 * {
@@ -31,14 +36,7 @@ body,
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
-
-  font-family:
-    "Segoe UI",
-    Tahoma,
-    Geneva,
-    Verdana,
-    sans-serif;
-
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
 }
 
@@ -79,4 +77,93 @@ ul {
 
 button {
   cursor: pointer;
+}
+
+/* Tema claro */
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --accent: #16a34a;
+  --accent-hover: #15803d;
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #e2e8f0;
+  --bg-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+/* Theme toggle button */
+.themeToggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all .3s ease;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.themeToggle:hover {
+  transform: rotate(30deg);
+  border-color: var(--accent);
+}
+
+/* TextStats */
+.textStats {
+  display: flex;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0.7;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+
+.textStats span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Import button */
+.importButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 16px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all .18s ease;
+  white-space: nowrap;
+}
+
+.importButton:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.importButton:active {
+  transform: translateY(0);
 }

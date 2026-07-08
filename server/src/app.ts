@@ -5,7 +5,7 @@ import { errorHandler } from "./middlewares/errorHandler";
 
 const app = express();
 
-// CORS configurado corretamente
+// CORS configurado
 app.use(
   cors({
     origin: process.env.FRONTEND_URL || "http://localhost:5173",

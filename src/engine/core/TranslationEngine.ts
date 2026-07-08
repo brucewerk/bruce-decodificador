@@ -13,9 +13,7 @@ export class TranslationEngine {
     }
 
     const start = performance.now();
-
     const output = dialect.encode(options.text);
-
     const end = performance.now();
 
     return {
@@ -36,9 +34,7 @@ export class TranslationEngine {
     }
 
     const start = performance.now();
-
     const output = dialect.decode(options.text);
-
     const end = performance.now();
 
     return {

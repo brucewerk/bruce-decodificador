@@ -49,6 +49,12 @@ class HistoryService {
   }
 
   async create(data: CreateHistoryDTO) {
+    // Validação adicional para garantir que o dialect é válido
+    const validDialects = ["vog", "num", "base64", "rot13", "morse"];
+    if (!validDialects.includes(data.dialect)) {
+      throw new Error(`Dialeto inválido: ${data.dialect}`);
+    }
+
     return History.create({
       title: data.title ?? "",
       dialect: data.dialect,

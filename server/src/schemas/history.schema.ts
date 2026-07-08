@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const DialectSchema = z.enum(["vog", "num"]);
+export const DialectSchema = z.enum(["vog", "num", "base64", "rot13", "morse"]);
 export const ModeSchema = z.enum(["encode", "decode"]);
 
 export const CreateHistorySchema = z.object({

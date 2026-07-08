@@ -1,7 +1,6 @@
 .header {
   padding: 24px;
   text-align: center;
-
   border-bottom: 1px solid var(--border);
   background: var(--panel);
 }
@@ -10,7 +9,6 @@
   font-family: var(--font-title);
   font-size: 36px;
   letter-spacing: 3px;
-
   margin: 0;
   color: var(--accent);
 }

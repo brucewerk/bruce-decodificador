@@ -3,7 +3,7 @@ import type { PaginatedResponse } from "./api";
 
 export type HistoryItem = {
   _id: string;
-  dialect: "vog" | "num";
+  dialect: "vog" | "num" | "base64" | "rot13" | "morse";
   mode: "encode" | "decode";
   input: string;
   output: string;
@@ -16,7 +16,7 @@ export type HistoryItem = {
 };
 
 export type CreateHistoryDTO = {
-  dialect: "vog" | "num";
+  dialect: "vog" | "num" | "base64" | "rot13" | "morse";
   mode: "encode" | "decode";
   input: string;
   output: string;

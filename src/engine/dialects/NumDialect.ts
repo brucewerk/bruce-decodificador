@@ -5,18 +5,14 @@ const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 export class NumDialect implements Dialect {
   readonly id = "num";
-
   readonly name = "Código NUM";
-
   readonly description = "Substitui cada letra pela sua posição no alfabeto.";
-
   readonly version = "1.0.0";
 
   encode(text: string): string {
     return [...text]
       .map((char) => {
         const normalized = normalizeLetter(char).toUpperCase();
-
         const index = LETTERS.indexOf(normalized);
 
         if (index === -1) {
