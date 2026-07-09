@@ -19,7 +19,7 @@ function getCacheKey(dialect: string, mode: string, text: string): string {
 }
 
 // Instâncias dos dialetos
-const dialectMap = {
+const dialectMap: Record<DialectType, any> = {
   vog: new VogDialect(),
   num: new NumDialect(),
   base64: new Base64Dialect(),
@@ -40,7 +40,6 @@ export function useTranslator() {
 
     const cacheKey = getCacheKey(dialect, mode, text);
 
-    // Verifica cache
     if (translationCache.has(cacheKey)) {
       return translationCache.get(cacheKey)!;
     }
@@ -49,10 +48,9 @@ export function useTranslator() {
       const result =
         mode === "encode" ? engine.encode(text) : engine.decode(text);
 
-      // Salva no cache (limita a 100 entradas)
       if (translationCache.size >= 100) {
         const firstKey = translationCache.keys().next().value;
-        translationCache.delete(firstKey);
+        if (firstKey) translationCache.delete(firstKey);
       }
       translationCache.set(cacheKey, result);
 
