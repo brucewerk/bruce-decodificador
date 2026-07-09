@@ -1,4 +1,5 @@
 import { History, Loader2 } from "lucide-react";
+import { useEffect, useRef, useCallback } from "react";
 import styles from "./Translator.module.css";
 import HistoryCard from "./HistoryCard";
 import type { HistoryItem } from "../../services/historyApi";
@@ -9,7 +10,9 @@ type Props = {
   loading?: boolean;
   totalPages?: number;
   currentPage?: number;
+  hasMore?: boolean;
   onPageChange?: (page: number) => void;
+  onLoadMore?: () => void;
   onLoad(item: HistoryItem): void;
   onFavorite(id: string): void;
   onPin(id: string): void;
@@ -30,7 +33,9 @@ export default function HistoryList({
   loading = false,
   totalPages = 1,
   currentPage = 1,
+  hasMore = false,
   onPageChange,
+  onLoadMore,
   onLoad,
   onFavorite,
   onPin,
@@ -38,12 +43,36 @@ export default function HistoryList({
   onClear,
   onUpdate,
 }: Props) {
+  const loaderRef = useRef<HTMLDivElement>(null);
+
+  const handleObserver = useCallback(
+    (entries: IntersectionObserverEntry[]) => {
+      const target = entries[0];
+      if (target.isIntersecting && hasMore && !loading && onLoadMore) {
+        onLoadMore();
+      }
+    },
+    [hasMore, loading, onLoadMore],
+  );
+
+  useEffect(() => {
+    const option = {
+      root: null,
+      rootMargin: "20px",
+      threshold: 0.1,
+    };
+    const observer = new IntersectionObserver(handleObserver, option);
+    if (loaderRef.current) {
+      observer.observe(loaderRef.current);
+    }
+    return () => observer.disconnect();
+  }, [handleObserver]);
+
   const hasPinned = favorites.some((item) => item.pinned);
   const hasFavorites = favorites.some((item) => !item.pinned);
 
   return (
     <>
-      {/* Pinned items - sempre primeiro */}
       {hasPinned && (
         <div className={styles.history}>
           <div className={styles.historyHeader}>
@@ -68,7 +97,6 @@ export default function HistoryList({
         </div>
       )}
 
-      {/* Favorite items - depois dos pinned */}
       {hasFavorites && (
         <div className={styles.history}>
           <div className={styles.historyHeader}>
@@ -94,7 +122,6 @@ export default function HistoryList({
         </div>
       )}
 
-      {/* Normal history */}
       <div className={styles.history}>
         <div className={styles.historyHeader}>
           <h3>
@@ -105,7 +132,7 @@ export default function HistoryList({
           )}
         </div>
 
-        {loading ? (
+        {loading && history.length === 0 ? (
           <div className={styles.loadingState}>
             <Loader2 className={styles.spinner} size={24} />
             <span>Carregando histórico...</span>
@@ -132,26 +159,18 @@ export default function HistoryList({
                 onUpdate={onUpdate}
               />
             ))}
-          </div>
-        )}
 
-        {totalPages > 1 && onPageChange && (
-          <div className={styles.pagination}>
-            <button
-              onClick={() => onPageChange(currentPage - 1)}
-              disabled={currentPage <= 1}
-            >
-              ← Anterior
-            </button>
-            <span>
-              {currentPage} de {totalPages}
-            </span>
-            <button
-              onClick={() => onPageChange(currentPage + 1)}
-              disabled={currentPage >= totalPages}
-            >
-              Próxima →
-            </button>
+            {/* Loader para scroll infinito */}
+            {hasMore && (
+              <div ref={loaderRef} className={styles.loadMoreTrigger}>
+                {loading && (
+                  <div className={styles.loadingMore}>
+                    <Loader2 className={styles.spinner} size={16} />
+                    <span>Carregando mais...</span>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>

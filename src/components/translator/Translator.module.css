@@ -553,3 +553,22 @@
   color: var(--text-muted);
   opacity: 0.7;
 }
+
+/* Load More */
+.loadMoreTrigger {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.loadingMore {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.loadingMore .spinner {
+  animation: spin 1s linear infinite;
+}

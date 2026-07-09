@@ -213,3 +213,48 @@ button {
   font-size: 11px;
   font-weight: 500;
 }
+
+/* Theme toggle com label */
+.themeToggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all .3s ease;
+  color: var(--text);
+  font-size: 20px;
+  box-shadow: var(--shadow);
+}
+
+.themeToggle:hover {
+  transform: scale(1.1);
+  border-color: var(--accent);
+}
+
+.themeToggle::after {
+  content: attr(data-label);
+  position: absolute;
+  right: calc(100% + 8px);
+  background: var(--panel);
+  color: var(--text);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+  border: 1px solid var(--border);
+}
+
+.themeToggle:hover::after {
+  opacity: 1;
+}
