@@ -24,10 +24,10 @@ export function ConnectionStatus() {
   useEffect(() => {
     const checkApi = async () => {
       try {
-        const response = await fetch(
-          import.meta.env.VITE_API_URL ||
-            "http://localhost:3333/api/v1/history",
-        );
+        // Usa a URL base sem /history para verificar se o servidor está online
+        const baseUrl =
+          import.meta.env.VITE_API_URL || "http://localhost:3333/api/v1";
+        const response = await fetch(`${baseUrl}/history`);
         if (response.ok) {
           setApiStatus("online");
         } else {

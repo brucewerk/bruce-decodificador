@@ -47,6 +47,7 @@ export const historyApi = {
     if (filters?.onlyFavorites) params.append("onlyFavorites", "true");
 
     const query = params.toString() ? `?${params.toString()}` : "";
+    // O api.ts vai montar: baseUrl + /history + query
     return api.get<PaginatedResponse<HistoryItem> | HistoryItem[]>(
       `/history${query}`,
     );

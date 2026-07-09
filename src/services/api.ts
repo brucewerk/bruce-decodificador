@@ -9,7 +9,12 @@ export interface PaginatedResponse<T> {
 }
 
 async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_URL}${endpoint}`, {
+  // Garante que a URL seja montada corretamente sem duplicar barras
+  const baseUrl = API_URL.endsWith("/") ? API_URL.slice(0, -1) : API_URL;
+  const path = endpoint.startsWith("/") ? endpoint : "/" + endpoint;
+  const url = `${baseUrl}${path}`;
+
+  const response = await fetch(url, {
     headers: {
       "Content-Type": "application/json",
       ...(options?.headers ?? {}),
