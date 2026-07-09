@@ -16,7 +16,6 @@ export function errorHandler(
     });
   }
 
-  // Erro do MongoDB - CastError (ID inválido)
   if (error.name === "CastError") {
     return res.status(400).json({
       success: false,
@@ -24,7 +23,6 @@ export function errorHandler(
     });
   }
 
-  // Erro de validação do Mongoose
   if (error.name === "ValidationError") {
     return res.status(400).json({
       success: false,
@@ -32,7 +30,6 @@ export function errorHandler(
     });
   }
 
-  // Erro de duplicata
   if (error.name === "MongoServerError" && (error as any).code === 11000) {
     return res.status(409).json({
       success: false,

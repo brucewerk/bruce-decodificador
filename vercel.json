@@ -9,5 +9,8 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "env": {
+    "VITE_API_URL": "https://bruce-decodificador-backend.vercel.app/api/v1"
+  }
 }

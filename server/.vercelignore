@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+*.log
+.env
+*.tsbuildinfo
+src/components/
+src/hooks/
+src/engine/
+src/styles/
+src/main.tsx

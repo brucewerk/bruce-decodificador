@@ -11,12 +11,18 @@ class HistoryController {
     try {
       // Suporte a paginação
       if (req.query.page || req.query.limit) {
-        const params = PaginationSchema.parse(req.query);
+        const params = PaginationSchema.parse({
+          page: req.query.page ? String(req.query.page) : undefined,
+          limit: req.query.limit ? String(req.query.limit) : undefined,
+          search: req.query.search ? String(req.query.search) : undefined,
+          onlyFavorites: req.query.onlyFavorites
+            ? String(req.query.onlyFavorites)
+            : undefined,
+        });
         const result = await HistoryService.findAllPaginated(params);
         return res.json(result);
       }
 
-      // Fallback para compatibilidade
       const history = await HistoryService.findAll();
       return res.json(history);
     } catch (error) {
@@ -37,7 +43,11 @@ class HistoryController {
   async update(req: Request, res: Response, next: NextFunction) {
     try {
       const data = UpdateHistorySchema.parse(req.body);
-      const item = await HistoryService.update(req.params.id, data);
+      // CORREÇÃO: Garantir que o ID seja uma string
+      const id = Array.isArray(req.params.id)
+        ? req.params.id[0]
+        : req.params.id;
+      const item = await HistoryService.update(id, data);
       return res.json(item);
     } catch (error) {
       next(error);
@@ -46,7 +56,11 @@ class HistoryController {
 
   async toggleFavorite(req: Request, res: Response, next: NextFunction) {
     try {
-      const item = await HistoryService.toggleFavorite(req.params.id);
+      // CORREÇÃO: Garantir que o ID seja uma string
+      const id = Array.isArray(req.params.id)
+        ? req.params.id[0]
+        : req.params.id;
+      const item = await HistoryService.toggleFavorite(id);
       return res.json(item);
     } catch (error) {
       next(error);
@@ -55,7 +69,11 @@ class HistoryController {
 
   async togglePinned(req: Request, res: Response, next: NextFunction) {
     try {
-      const item = await HistoryService.togglePinned(req.params.id);
+      // CORREÇÃO: Garantir que o ID seja uma string
+      const id = Array.isArray(req.params.id)
+        ? req.params.id[0]
+        : req.params.id;
+      const item = await HistoryService.togglePinned(id);
       return res.json(item);
     } catch (error) {
       next(error);
@@ -64,7 +82,11 @@ class HistoryController {
 
   async delete(req: Request, res: Response, next: NextFunction) {
     try {
-      await HistoryService.delete(req.params.id);
+      // CORREÇÃO: Garantir que o ID seja uma string
+      const id = Array.isArray(req.params.id)
+        ? req.params.id[0]
+        : req.params.id;
+      await HistoryService.delete(id);
       return res.status(204).send();
     } catch (error) {
       next(error);

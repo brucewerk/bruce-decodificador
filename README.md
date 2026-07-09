@@ -1,77 +1,77 @@
-# React + TypeScript + Vite
+# BruCe - Decodificador
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Status](https://img.shields.io/badge/status-online-brightgreen)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-Currently, two official plugins are available:
+Uma aplicação completa de codificação e decodificação com múltiplos dialetos, histórico persistente e interface moderna.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Demo
 
-## React Compiler
+- **Frontend:** https://bruce-decodificador.vercel.app
+- **Backend:** https://bruce-decodificador-backend.vercel.app
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## ✨ Funcionalidades
 
-Note: This will impact Vite dev & build performances.
+### Dialetos Disponíveis
 
-## Expanding the ESLint configuration
+- 🔐 **VOG** - Substitui vogais por palavras (A→amber, E→enter, etc.)
+- 🔢 **NUM** - Substitui letras por números de 2 dígitos (A→01, B→02, etc.)
+- 📦 **Base64** - Codificação Base64 padrão
+- 🔄 **ROT13** - Cifra de César com deslocamento 13
+- 📡 **Morse** - Código Morse internacional
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Recursos
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- ✅ Histórico de traduções com CRUD completo
+- ⭐ Favoritos e 📌 Pins para organizar
+- 🏷️ Tags para categorização
+- 🔍 Busca no histórico
+- 📤 Exportação em JSON e CSV
+- 📥 Importação de JSON
+- 🎨 Tema claro/escuro/sistema
+- ⌨️ Atalhos de teclado (Ctrl+Enter, Ctrl+K, Ctrl+I, Ctrl+F)
+- 📊 Análise de texto (caracteres, palavras, linhas)
+- 🔗 Indicador de conexão em tempo real
+- 📱 Responsivo para todos os dispositivos
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🛠️ Tecnologias
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Frontend
 
-```
+- React 19 + TypeScript
+- Vite 8
+- Framer Motion (animações)
+- CSS Modules
+- Lucide React (ícones)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Backend
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Node.js + Express 5
+- TypeScript
+- MongoDB + Mongoose
+- Zod (validação)
+- CORS configurado
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Deploy
 
+- Vercel (frontend e backend)
+- MongoDB Atlas
+
+## 📦 Instalação
+
+### Pré-requisitos
+
+- Node.js 18+
+- MongoDB Atlas (ou local)
+- npm ou yarn
+
+### Backend
+
+```bash
+cd server
+npm install
+cp .env.example .env
+# Edite .env com sua MONGO_URI
+npm run dev
 ```
