@@ -54,6 +54,7 @@ function Translator() {
     remove,
     clear: clearHistory,
     exportHistory,
+    exportAsCSV,
     importHistory,
   } = useHistory();
 
@@ -66,7 +67,6 @@ function Translator() {
     clearSearch,
   } = useHistorySearch(history);
 
-  // Keyboard shortcuts
   useKeyboardShortcuts({
     onSave: handleSave,
     onClear: clear,
@@ -119,7 +119,6 @@ function Translator() {
     setText(item.input);
   }
 
-  // Ordenação: pinned primeiro, depois favorites, depois normal
   const pinned = useMemo(
     () => filtered.filter((item) => item.pinned),
     [filtered],
@@ -220,6 +219,7 @@ function Translator() {
         onToggleFavorites={toggleFavorites}
         onClearSearch={clearSearch}
         onExport={exportHistory}
+        onExportCSV={exportAsCSV}
         onImport={importHistory}
         total={total}
       />

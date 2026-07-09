@@ -11,7 +11,6 @@
   --border: #374151;
   --link: #f59e0b;
 
-  /* Aliases para compatibilidade com componentes */
   --bg: #0f172a;
   --panel: #111827;
   --text: #f3f4f6;
@@ -79,7 +78,6 @@ button {
   cursor: pointer;
 }
 
-/* Tema claro */
 [data-theme="light"] {
   --bg: #f1f5f9;
   --panel: #ffffff;
@@ -96,7 +94,6 @@ button {
   --shadow: 0 4px 24px rgba(0,0,0,0.08);
 }
 
-/* Theme toggle button */
 .themeToggle {
   position: fixed;
   top: 16px;
@@ -124,46 +121,95 @@ button {
 /* TextStats */
 .textStats {
   display: flex;
-  gap: 16px;
+  flex-direction: column;
+  gap: 4px;
   padding: 8px 0;
   font-size: 12px;
   color: var(--text-muted);
   opacity: 0.7;
-  flex-wrap: wrap;
   border-top: 1px solid var(--border);
   margin-top: 8px;
 }
 
-.textStats span {
+.statsRow {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+}
+
+.statsRow span {
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-/* Import button */
-.importButton {
+.statsToggle {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 12px;
+  transition: transform 0.2s;
+}
+
+.statsToggle:hover {
+  color: var(--text);
+}
+
+.statsAdvanced {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  margin-top: 4px;
+}
+
+.statsAdvanced span {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 42px;
-  padding: 0 16px;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Connection Status */
+.connectionStatus {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
   background: var(--panel);
-  color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+  box-shadow: var(--shadow);
+}
+
+.statusOnline {
+  color: var(--accent);
+}
+
+.statusOffline {
+  color: #ef4444;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.statusText {
+  font-size: 11px;
   font-weight: 500;
-  transition: all .18s ease;
-  white-space: nowrap;
-}
-
-.importButton:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-}
-
-.importButton:active {
-  transform: translateY(0);
 }

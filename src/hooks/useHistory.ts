@@ -172,7 +172,7 @@ export function useHistory() {
     setRefreshKey((prev) => prev + 1);
   }, []);
 
-  // Exportar histórico
+  // Exportar histórico como JSON
   const exportHistory = useCallback(() => {
     try {
       const data = JSON.stringify(history, null, 2);
@@ -183,10 +183,61 @@ export function useHistory() {
       link.download = `bruce-history-${new Date().toISOString().split("T")[0]}.json`;
       link.click();
       URL.revokeObjectURL(url);
-      notify.success("Histórico exportado!");
+      notify.success("Histórico exportado como JSON!");
     } catch (error) {
       console.error("Erro ao exportar:", error);
       notify.error("Erro ao exportar histórico");
+    }
+  }, [history]);
+
+  // Exportar histórico como CSV
+  const exportAsCSV = useCallback(() => {
+    try {
+      const headers = [
+        "ID",
+        "Dialeto",
+        "Modo",
+        "Entrada",
+        "Saída",
+        "Título",
+        "Tags",
+        "Favorito",
+        "Pin",
+        "Data",
+      ];
+      const rows = history.map((item) => [
+        item._id,
+        item.dialect,
+        item.mode,
+        item.input,
+        item.output,
+        item.title || "",
+        (item.tags || []).join("; "),
+        item.favorite ? "Sim" : "Não",
+        item.pinned ? "Sim" : "Não",
+        new Date(item.createdAt).toLocaleString(),
+      ]);
+
+      const csv = [
+        headers.join(","),
+        ...rows.map((row) =>
+          row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","),
+        ),
+      ].join("\n");
+
+      const blob = new Blob(["\uFEFF" + csv], {
+        type: "text/csv;charset=utf-8;",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `bruce-history-${new Date().toISOString().split("T")[0]}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+      notify.success("Histórico exportado como CSV!");
+    } catch (error) {
+      console.error("Erro ao exportar CSV:", error);
+      notify.error("Erro ao exportar CSV");
     }
   }, [history]);
 
@@ -248,6 +299,7 @@ export function useHistory() {
     remove,
     clear,
     exportHistory,
+    exportAsCSV,
     importHistory,
   };
 }

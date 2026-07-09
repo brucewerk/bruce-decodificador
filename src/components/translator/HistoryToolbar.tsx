@@ -1,5 +1,6 @@
-import { X, Download, Upload } from "lucide-react";
+import { X, Download, Upload, ChevronDown } from "lucide-react";
 import styles from "./Translator.module.css";
+import { useState } from "react";
 
 type Props = {
   query: string;
@@ -8,6 +9,7 @@ type Props = {
   onToggleFavorites(): void;
   onClearSearch(): void;
   onExport?: () => void;
+  onExportCSV?: () => void;
   onImport?: (file: File) => void;
   total?: number;
 };
@@ -19,9 +21,12 @@ export default function HistoryToolbar({
   onToggleFavorites,
   onClearSearch,
   onExport,
+  onExportCSV,
   onImport,
   total = 0,
 }: Props) {
+  const [showExportMenu, setShowExportMenu] = useState(false);
+
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file && onImport) {
@@ -56,10 +61,39 @@ export default function HistoryToolbar({
         {onlyFavorites ? "⭐ Favoritos" : "⭐ Todos"}
       </button>
 
-      {onExport && (
-        <button onClick={onExport} title="Exportar histórico">
-          <Download size={14} /> Exportar
-        </button>
+      {(onExport || onExportCSV) && (
+        <div className={styles.exportMenu}>
+          <button
+            className={styles.exportButton}
+            onClick={() => setShowExportMenu(!showExportMenu)}
+          >
+            <Download size={14} /> Exportar <ChevronDown size={12} />
+          </button>
+          {showExportMenu && (
+            <div className={styles.exportDropdown}>
+              {onExport && (
+                <button
+                  onClick={() => {
+                    onExport();
+                    setShowExportMenu(false);
+                  }}
+                >
+                  📄 JSON
+                </button>
+              )}
+              {onExportCSV && (
+                <button
+                  onClick={() => {
+                    onExportCSV();
+                    setShowExportMenu(false);
+                  }}
+                >
+                  📊 CSV
+                </button>
+              )}
+            </div>
+          )}
+        </div>
       )}
 
       {onImport && (

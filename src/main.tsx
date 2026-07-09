@@ -2,10 +2,12 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { Toaster } from "react-hot-toast";
 import App from "./App";
+import { ConnectionStatus } from "./components/common/ConnectionStatus";
 import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
+    <ConnectionStatus />
     <App />
     <Toaster
       position="bottom-right"
@@ -13,9 +15,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       toastOptions={{
         duration: 2500,
         style: {
-          background: "#1e293b",
-          color: "#f1f5f9",
-          border: "1px solid #334155",
+          background: "var(--panel)",
+          color: "var(--text)",
+          border: "1px solid var(--border)",
         },
       }}
     />
