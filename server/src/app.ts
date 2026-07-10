@@ -1,7 +1,9 @@
 import express from "express";
 import cors from "cors";
+import swaggerUi from "swagger-ui-express";
 import historyRoutes from "./routes/history.routes";
 import { errorHandler } from "./middlewares/errorHandler";
+import { swaggerSpec } from "./config/swagger";
 
 const app = express();
 
@@ -9,7 +11,6 @@ const app = express();
 app.use(
   cors({
     origin: function (origin, callback) {
-      // Permitir requisições sem origin (como Postman)
       if (!origin) return callback(null, true);
 
       const allowedOrigins = [
@@ -41,11 +42,22 @@ app.use((req, res, next) => {
   next();
 });
 
+// Swagger UI
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    customCss: ".swagger-ui .topbar { display: none }",
+    customSiteTitle: "BruCe API - Documentação",
+  }),
+);
+
 app.get("/", (req, res) => {
   res.json({
     application: "BruCe - Decodificador",
     version: "1.0.0",
     status: "online",
+    docs: "/api-docs",
     env: {
       node_env: process.env.NODE_ENV,
       mongo_uri_exists: !!process.env.MONGO_URI,

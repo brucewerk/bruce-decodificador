@@ -6,11 +6,15 @@
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#10b981",
+  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
-  ]
+  ],
+  "categories": ["utilities", "productivity"],
+  "lang": "pt-BR"
 }
